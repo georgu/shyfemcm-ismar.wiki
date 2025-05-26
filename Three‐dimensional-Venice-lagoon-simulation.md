@@ -185,6 +185,28 @@ $bound3   ---- lido ----
 $end
 ````
 
+### The section ````area````
+
+You may want to select a different bottom friction coefficient for the different areas of the computational domain (sandy beach, grass, dense weeds etc ...). In SHYFEM this is realized thanks to a flag called "type" saved in the grd file. For our simple grid we have considered 9 areas. You can visualize such areas with the grid program, adding the T option:
+````
+grid -Tfc7 GRID/venlag62.grd
+````
+Then you have to specify the bottom friction coefficient (Strickler number in this tutorial) in the following section:
+````
+$area
+        0 16.
+        1 16.
+        2 40.
+        3 25.
+        4 22.
+        5 25.
+        6 40.
+        7 40.
+        8 40.
+        9 25.
+$end
+````
+
 ### The section ````extra````
 
 The next section equips the simulation with several gauge stations that can record the time-series of the water height, currents, temperature and salinity. This section contains the array of the nodes where the gauge is placed. Additionally a string with the description of the node can be added. We use an ordered numbering plus the name of the location:
