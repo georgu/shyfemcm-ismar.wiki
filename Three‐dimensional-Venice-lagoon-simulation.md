@@ -191,7 +191,7 @@ You may want to select a different bottom friction coefficient for the different
 ````
 grid -Tfc7 GRID/venlag62.grd
 ````
-Then you have to specify the bottom friction coefficient (Strickler number in this tutorial) in the following section:
+Then you have to associate to each flag present in the grd file a bottom friction coefficient (Strickler number in this tutorial) in the following section:
 ````
 $area
         0 16.
