@@ -20,7 +20,7 @@ cp -r testcases/examples/venice_lagoon my/path/for/the/tests
 cd my/path/for/the/tests/venice_lagoon
 ````
 In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````GRID```` and ````INPUT```` directories. We can concentrate only on the simulation settings and the postprocessing. Please check that the grid file and all input data files have been copied. You should see also the configuration files:
-````venlag.str```` that tune the simulation and ````apn_venice_lagoon```` that tune the postpocessing. 
+````venlag.str```` that tune the simulation and ````apn_venice_lagoon.str```` that tune the postpocessing. 
 Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The mandatory executables that we need respectively to preprocess, run, postprocess and plot the results are the following:
 ````
 ln -s /path/to/shyfem/fembin/shypre shypre
