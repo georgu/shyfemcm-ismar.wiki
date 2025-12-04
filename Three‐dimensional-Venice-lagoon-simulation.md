@@ -14,7 +14,7 @@ Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then comp
 
 ## Test directory and data
 
-Once you have compiled SHYFEM, we create a separate folder (this folder can be anywhere) that will contain the test-case. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data. The test-cases that are available when you download SHYFEM in ````testcases/examples```` are already organized with such a tree. We just copy the correct test folder:
+Once you have compiled SHYFEM, we create a separate folder that will contain the test-case. This folder can be anywhere. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data. The test-cases that are available when you download SHYFEM in ````testcases/examples```` are already organized with such a tree. We just copy the correct test folder:
 ````
 cp -r testcases/examples/venice_lagoon my/path/for/the/tests
 cd my/path/for/the/tests/venice_lagoon
