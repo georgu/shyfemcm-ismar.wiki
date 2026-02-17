@@ -1,4 +1,4 @@
-We simulate the northern Adriatic Sea during a period of high Po River discharge (November–December 2020). The model is run in full baroclinic mode using realistic atmospheric, river and open boundary forcing. The objective is to reproduce the freshwater plume dynamics and vertical stratification associated with flood conditions.
+[Work in progress] We simulate the northern Adriatic Sea during a period of high Po River discharge (November–December 2020). The model is run in full baroclinic mode using realistic atmospheric, river and open boundary forcing. The objective is to reproduce the freshwater plume dynamics and vertical stratification associated with flood conditions.
 The simulation uses:
 - Real river discharge and temperature (Po River)
 - Atmospheric forcing from ERA5/CERRA
