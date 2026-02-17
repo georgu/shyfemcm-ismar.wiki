@@ -1,10 +1,7 @@
-[Work in progress] The Adriatic Sea circulation is strongly influenced by the freshwater inputs injected by the rivers... The simulation uses:
-- Real river discharge and temperature (Po River)
-- Atmospheric forcing from ERA5/CERRA
-- Open boundary sea conditions from CMEMS
-- Multi-layer baroclinic SHYFEM configuration
+[Work in progress] The Adriatic Sea circulation is strongly influenced by the freshwater inputs injected by the rivers. We simulate the three-dimensional Adriatic circulation during energetic autumn conditions characterized by a strong discharge of the Po river. We take a step toward a more realistic simulation compared to the previous tutorial by using real data from reanalysis or observations and to reproduce the circulation in November 2020. We force the Adriatic basin with Po river data, namely the discharge and the temperature recorded by ARPAE https://simc.arpae.it/dext3r/. Additionally we use realistic atmospheric conditions taken from the ERA5/CERRA reanalysis database. Finally at the Otranto Strait, the sea level, temperature, salinity and currents are imported from the CMEMS reanalysis.
 
 ## Compilation options
+
 Identical to the Venice example: link to -> Three‐dimensional-Venice-lagoon
 
 Required:
