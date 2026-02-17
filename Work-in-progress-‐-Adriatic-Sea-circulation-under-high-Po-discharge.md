@@ -4,7 +4,9 @@ We will see how to create a minimal simulation for this realistic basin-scale mo
 
 ## Compilation options
 
-For this test, no additional libraries are required for compilation beyond the default ones. However, we will exploit multiple machines connected via MPI to parallelize the computation. In this setup, the mesh and the degrees of freedom are distributed; that is, each processor stores only a portion of the cells and associated degrees of freedom. No processor has access to the entire mesh and to the solution arrays. The goal is to learn how to run a SHYFEM simulation on distributed architectures.
+For this test, no additional libraries are required for compilation beyond the default ones. However, we will exploit multiple machines connected via MPI to parallelize the computation. In this setup, the mesh and the degrees of freedom are distributed; that is, each processor stores only a portion of the cells and associated degrees of freedom. No processor has access to the entire mesh and to the solution arrays.
+To run SHYFEM on distributed architecture, in the ````Rules.make```` file, 
+ 
 The standard options in the ````Rules.make```` file are just fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the NETCDF library installed somewhere in your system. In the ````Rules.make```` file, set ````NETCDF = true````. Normally this is enough since the place where the netcdf files reside can be found automatically. However, if the libraries are in some non standard place the directory where the NETCDF files reside (include and libraries) must also be  indicated. You can normally find the directory by one of the following commands:
 ````
 ldconfig -p | grep libnetcdff
