@@ -1,0 +1,252 @@
+We simulate the northern Adriatic Sea during a period of high Po River discharge (November–December 2020). The model is run in full baroclinic mode using realistic atmospheric, river and open boundary forcing. The objective is to reproduce the freshwater plume dynamics and vertical stratification associated with flood conditions.
+The simulation uses:
+- Real river discharge and temperature (Po River)
+- Atmospheric forcing from ERA5/CERRA
+- Open boundary sea conditions from CMEMS
+- Multi-layer baroclinic SHYFEM configuration
+
+## Compilation options
+Identical to the Venice example: link to -> Three‐dimensional-Venice-lagoon
+
+Required:
+````
+GOTM = true
+NETCDF = true
+````
+Verify NetCDF:
+````
+ldconfig -p | grep libnetcdff
+````
+Then compile SHYFEM normally.
+MPI is optional unless domain is very large.
+
+## Test directory structure
+
+Create a clean directory with folders to download data, for the converted inputs, the grid and the simulations:
+````
+mkdir -p adriatic_po_2020/{grid,input,bin,sims}
+cd adriatic_po_2020
+````
+
+Link executables:
+````
+ln -s /path/to/shyfem/bin/shyfem shyfem
+ln -s /path/to/shyfem/bin/shyelab shyelab
+ln -s /path/to/shyfem/bin/shyplot shyplot
+ln -s /path/to/shyfem/bin/nc2fem nc2fem
+````
+
+# Grid
+The grid can be downloaded here: def7_geo.grd
+Is an unstructured grid of the whole Adriatic Sea.
+Which can be plotted as:
+````
+shyplot grid/def7_geo.grd 
+````
+
+The grid can be visualized using this commands:
+````
+open plot.ps
+gs plot.ps
+okular plot.ps
+````
+
+![grid_image_5.png](https://github.com/...)
+
+## Data acquisition and preparation
+This section is new compared to Venice. It is essential.
+1. Po River discharge and temperature
+Source: ARPAE SIMC
+https://simc.arpae.it/dext3r/
+![grid_image_5.png](https://github.com/...)
+
+Download:
+Discharge (m³/s)
+Water temperature (°C)
+Station: Pontelagoscuro
+
+After reciving the data via email, you will need to convert it. The data from Dext3r have this format:
+````
+    Arpae-SIMC
+
+    Boretto
+    Inizio validità (UTC),Fine validità (UTC),Temperatura dell'acqua istantanea (°C)
+
+    Boretto
+    Inizio validità (UTC),Fine validità (UTC),Portata media giornaliera (M**3/S)
+    1990-12-31 00:00:00+00:00,1991-01-01 00:00:00+00:00,838.27
+    1991-01-01 00:00:00+00:00,1991-01-02 00:00:00+00:00,806.68
+    1991-01-02 00:00:00+00:00,1991-01-03 00:00:00+00:00,790.0
+    ...
+````
+
+
+the CSV to a text file in SHYFEM format with date and time as: yyyy-mm-dd::HH:MM:DD, follow by the variable of the file, no headers are needed, for the water discharge:
+````
+    2020-11-01::00:00:00 2129.84
+    2020-11-02::00:00:00 1821.98
+    2020-11-03::00:00:00 1617.5
+    2020-11-04::00:00:00 1494.29
+    2020-11-05::00:00:00 1400.68
+    2020-11-06::00:00:00 1324.19
+    2020-11-07::00:00:00 1269.32
+    2020-11-08::00:00:00 1238.58
+    2020-11-09::00:00:00 1215.26
+    ...
+````
+
+Convert to SHYFEM river format, can be done manually to match the SHYFEM data format, or by using a Python script e.g. 
+````
+    python3 dext3r2shyfem.py dexter-8c09b513-a50b-4a17-9708-db683d012442.csv adriatic_discharge_2020.dat "3"
+````
+This will give the river disharge file 'adriatic_discharge_2020.dat', the same can be done for the temperature file. Given that we are dealing with freshwater the salinity will be constant at 0.1 [PSU]. Then reference in STR is done to this river files in the Booundary Section.
+
+2. Atmospheric forcing (ERA5 / CERRA)
+Variables required:
+
+Wind:
+- u10
+- v10
+- msl
+
+Heat:
+- surface_solar_radiation_downwards
+- 2m_temperature
+- 2m_relative_humidity
+- total_cloud_cover
+
+Rain:
+- total_precipitation
+
+Using cdsapi:
+````
+import cdsapi
+c = cdsapi.Client()
+c.retrieve(
+    'reanalysis-era5-single-levels',
+    {
+        'product_type': 'reanalysis',
+        'variable': [
+            'depends on the input'
+        ],
+        'year': '2020',
+        'month': ['11','12'],
+        'day': [f'{i:02d}' for i in range(1,32)],
+        'time': [f'{i:02d}:00' for i in range(24)],
+        'area': [46,12,42,18],
+        'format': 'netcdf'
+    },
+    'era5_adr_2020.nc')
+````
+It is recommended to have one file for each one of the atmospheric forcing requirements, e.g.
+For Wind:
+    '10m_u_component_of_wind',
+    '10m_v_component_of_wind',
+    'mean_sea_level_pressure'
+For Heat:
+    '2m_temperature',
+    '2m_relative_humidity',
+    'surface_solar_radiation_downwards',
+    'total_cloud_cover'
+For Rain:
+    'total_precipitation'
+
+Then:
+
+Interpolate to model grid and convert to SHYFEM format using:
+- nc2fem 
+
+In the following bash file there is an example on how to convert the  downloaded data into SHYFEM input for each one of the atmpspheric files, note that it is needed to covert atmospheric temperature to degrees Celcius, the surface solar radiation to the average, total cloud cover to be in a 0-1 range, and the total precipitation is converted from accumulated precipitation.
+
+````
+####################################################
+# Convert nc to fem
+####################################################
+echo "-----------------------------------------------"
+echo "  Convertig CERRA netcdf to fem format - $var"
+echo "-----------------------------------------------"
+if [ $var == 'wind' ]; then
+    ./nc2fem -unform -vars si10,wdir10,msl -descrp  windspeed,winddir,airp $ofile.nc
+elif [ $var == 'heat' ]; then
+    cdo -O expr,'t2m=t2m-273.15;ssrd=ssrd/3600.;r2=r2;tcc=tcc/100' $ofile.nc tmp.nc
+    ./nc2fem -unform -vars ssrd,t2m,r2,tcc -descrp srad,airt,rhum,cc tmp.nc
+    rm tmp.nc
+elif [ $var == 'rain' ]; then
+    ./nc2fem -unform -fact 24 -vars tp -descrp rain $ofile.nc
+fi
+````
+
+3. Open boundary conditions (CMEMS)
+
+Products:
+
+tfile="med-cmcc-tem-rean-d"
+sfile="med-cmcc-sal-rean-d"
+lfile="med-cmcc-ssh-rean-h"
+vfile="med-cmcc-cur-rean-d"
+
+
+Download via Copernicus Marine Toolbox:
+
+copernicusmarine subset \
+  --dataset-id med-cmcc-tem-rean-d \
+  --start-date 2020-11-01 \
+  --end-date 2020-12-31 \
+  --min-lon 12 --max-lon 20 \
+  --min-lat 39.5 --max-lat 46 \
+  --output tem.nc
+
+
+Repeat for salinity, currents, ssh.
+
+4. Conversion to SHYFEM format
+
+Use:
+
+nc2fem
+
+
+Example:
+
+nc2fem -var temp -grid GRID/adriatic_mesh.grd tem.nc tem.fem
+nc2fem -var salt -grid GRID/adriatic_mesh.grd sal.nc sal.fem
+nc2fem -var u    -grid GRID/adriatic_mesh.grd cur.nc u.fem
+nc2fem -var v    -grid GRID/adriatic_mesh.grd cur.nc v.fem
+nc2fem -var ssh  -grid GRID/adriatic_mesh.grd ssh.nc ssh.fem
+
+
+Explain:
+
+vertical interpolation
+
+temporal interpolation
+
+consistency with STR time window
+
+## The configuration file
+
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
+
+### The section ````title````
+
+The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
+````
+$title
+        venice_lagoon
+        venlag
+        GRID/venlag62
+$end
+````
+
+### The section ````para````
+
+The para section specifies the simulation start/final time, the timestep, all the model, physics and the numerical options.
+We start by providing the initial and final dates of the simulation:
+````
+&para
+        date   = '2014-08-01'   time   = 0
+        itanf  = '2014-08-01'   itend  = '2014-08-02'
+````
+
+### The Boundary section
+Nodes from East to West
