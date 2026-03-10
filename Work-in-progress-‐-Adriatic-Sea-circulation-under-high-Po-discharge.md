@@ -55,7 +55,7 @@ shyplot grid/def7_geo.grd
 
 The grid can be visualized using this commands:
 ````
-<img width="2422" height="2421" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/94a9bd94-1cc0-4756-8ed6-48c3e2f7779f" />
+<img width="800" height="1200 alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/94a9bd94-1cc0-4756-8ed6-48c3e2f7779f" />
 
 open plot.ps
 gs plot.ps
