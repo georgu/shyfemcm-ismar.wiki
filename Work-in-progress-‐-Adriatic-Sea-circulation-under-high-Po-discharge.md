@@ -59,6 +59,7 @@ open plot.ps
 gs plot.ps
 okular plot.ps
 ````
+
 <img width="800" height="1200" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/173ce391-d0a4-4258-8593-4d683222e2e5" />
 
 ## Data acquisition and preparation
