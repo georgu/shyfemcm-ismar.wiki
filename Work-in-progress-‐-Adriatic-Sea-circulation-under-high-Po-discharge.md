@@ -59,7 +59,6 @@ open plot.ps
 gs plot.ps
 okular plot.ps
 ````
-<img width="1500" height="1200" alt="page-2" src="https://github.com/user-attachments/assets/b7e78f6b-2fc6-44a6-ae05-5643de2f2f0e" />
 
 ## Data acquisition and preparation
 This section is new compared to Venice. It is essential.
