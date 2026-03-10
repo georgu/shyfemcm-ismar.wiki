@@ -59,22 +59,23 @@ open plot.ps
 gs plot.ps
 okular plot.ps
 ````
-
-![grid_image_5.png](https://github.com/...)
+<img width="2500" height="2200" alt="page-2" src="https://github.com/user-attachments/assets/b7e78f6b-2fc6-44a6-ae05-5643de2f2f0e" />
 
 ## Data acquisition and preparation
 This section is new compared to Venice. It is essential.
 1. Po River discharge and temperature
 Source: ARPAE SIMC
 https://simc.arpae.it/dext3r/
-![grid_image_5.png](https://github.com/...)
+
+<img width="800" height="600" alt="river_discharge_Po" src="https://github.com/user-attachments/assets/8a1348ec-f747-4717-a707-3918e8cbfaf9" />
+
 
 Download:
 Discharge (m³/s)
 Water temperature (°C)
 Station: Pontelagoscuro
 
-After reciving the data via email, you will need to convert it. The data from Dext3r have this format:
+After receiving the data via email, you will need to convert it. The data from Dext3r have this format:
 ````
     Arpae-SIMC
 
