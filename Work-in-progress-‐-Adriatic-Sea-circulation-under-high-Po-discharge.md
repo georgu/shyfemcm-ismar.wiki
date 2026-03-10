@@ -59,7 +59,7 @@ open plot.ps
 gs plot.ps
 okular plot.ps
 ````
-<img width="1200" height="1200" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/1ca88694-3894-4072-8178-131924896156" />
+<img width="1000" height="1200" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/1ca88694-3894-4072-8178-131924896156" />
 
 ## Data acquisition and preparation
 This section is new compared to Venice. It is essential.
