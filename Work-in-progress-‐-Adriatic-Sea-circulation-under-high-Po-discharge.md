@@ -64,8 +64,10 @@ okular plot.ps
 
 ## Data acquisition and preparation
 This section is new compared to Venice. It is essential.
-1. Po River discharge and temperature
-Source: ARPAE SIMC
+
+### Po River discharge and temperature from ARPAE SIMC
+
+
 https://simc.arpae.it/dext3r/
 
 Download:
@@ -87,8 +89,6 @@ After receiving the data via email, you will need to convert it. The data from D
     1991-01-02 00:00:00+00:00,1991-01-03 00:00:00+00:00,790.0
     ...
 ````
-
-
 the CSV to a text file in SHYFEM format with date and time as: yyyy-mm-dd::HH:MM:DD, follow by the variable of the file, no headers are needed, for the water discharge:
 ````
     2020-11-01::00:00:00 2129.84
@@ -111,6 +111,7 @@ This will give the river disharge file 'adriatic_discharge_2020.dat', the same c
 
 <img width="800" height="600" alt="river_discharge_Po" src="https://github.com/user-attachments/assets/8a1348ec-f747-4717-a707-3918e8cbfaf9" />
 
+### Atmospheric forcing from CERRA reanlysis
 
 Atmospheric forcing data, for basin-scale simulations are typically obtained from large-scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. The data can be downloaded from the Copernicus Climate Data Store (CDS): https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. Data may be retrieved either through the web interface or via the CDS API (````cdsapi````) using a Python script. Example scripts are provided on the same webpage after manual variable selection. It is mandatory to organize the downloaded variables into three separate files. One file must contains the wind information necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
 - ````10m wind direction````
@@ -157,7 +158,8 @@ fi
 ````
 The ````-vars```` and ````-descrip```` option allows to convert the variables the name, ````-offset```` and ````-fact```` permits simple unit conversion. Note that preprocessing can also be performed using external tools such as ````cdo````. In this example, a mixed workflow is adopted, combining ````cdo```` operations with the SHYFEM tool ````nc2fem````.
 
-3. Open boundary conditions (CMEMS)
+
+### Open boundary conditions from CMEMS reanlysis
 
 Products:
 
