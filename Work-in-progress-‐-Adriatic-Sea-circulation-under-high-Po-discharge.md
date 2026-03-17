@@ -155,6 +155,7 @@ elif [ $var == 'rain' ]; then
     ./nc2fem -unform -fact 24 -vars tp -descrp rain $ofile.nc
 fi
 ````
+The ````-vars```` and ````-descrip```` option allows to convert the variables the name, ````-offset```` and ````-fact```` permits simple unit conversion. Please note that you can also perform conversion with cdo tool. In the above example we show a mixed usage of cdo and the SHYFEM script ````nc2fem````.
 
 3. Open boundary conditions (CMEMS)
 
