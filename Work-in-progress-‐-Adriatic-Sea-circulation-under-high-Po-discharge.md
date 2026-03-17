@@ -129,7 +129,7 @@ To include air–sea mass flux (precipitation), download a third file containing
 
 When selecting data from the CDS, choose: Data type ````Reanalysis```` and Product type ````Analysis````. Additionally, specify the ````Year````, ````Month````, ````Day````, and ````Time```` according to your application.
 
-SHYFEM does not support structured NetCDF input files directly. Instead, it requires binary files with the ````.fem``` extension, where atmospheric data are already interpolated onto the SHYFEM unstructured grid. To convert CERRA data into SHYFEM-compatible format, the following steps are required:
+SHYFEM does not support structured NetCDF input files directly. Instead, it requires binary files with the ````.fem```` extension, where atmospheric data are already interpolated onto the SHYFEM unstructured grid. To convert CERRA data into SHYFEM-compatible format, the following steps are required:
 - interpolation onto the SHYFEM grid
 - conversion of units to SHYFEM conventions.
 - renaming of variables according to SHYFEM standards
