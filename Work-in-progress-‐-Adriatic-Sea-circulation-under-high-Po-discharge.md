@@ -136,8 +136,7 @@ To perform these operations you need the ````nc2fem```` tool. Try:
 ````
 nc2fem -h
 ````
-to view all the options. In our case it is needed to covert atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area $J m^{-2}$ to Watt per area $W m^{-2}$, total cloud cover to be in a 0-1 range, and the total precipitation is converted from accumulated precipitation.
-In the following bash file there is an example on how to convert the  downloaded data into SHYFEM input for each one of the atmospheric files.
+to view all the options. In our case it is needed to covert atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area $J m^{-2}$ to Watt per area $W m^{-2}$, total cloud cover from percentage to a 0-1 range, and precipitation from $kg m^{-2}$ to $kg m^{-2} day^{-1}$. In the following bash file there is an example on how to convert the downloaded data into SHYFEM input for each one of the atmospheric files.
 
 ````
 ####################################################
