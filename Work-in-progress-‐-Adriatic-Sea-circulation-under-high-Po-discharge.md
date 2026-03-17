@@ -112,52 +112,21 @@ This will give the river disharge file 'adriatic_discharge_2020.dat', the same c
 <img width="800" height="600" alt="river_discharge_Po" src="https://github.com/user-attachments/assets/8a1348ec-f747-4717-a707-3918e8cbfaf9" />
 
 
-The atmospheric forcing data, for this kind of basin scale simulations is typically taken from the large scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. First you need to download data from https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. You can either download the using the website or from terminal using the API cdsapi. It is mandatory to download the variables into three different files. One file must contains the wind for momentum flux necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
+Atmospheric forcing data, for basin-scale simulations are typically obtained from large-scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. The data can be downloaded from the Copernicus Climate Data Store (CDS): https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. Data may be retrieved either through the web interface or via the CDS API (````cdsapi````) using a Python script. Example scripts are provided on the same webpage after manual variable selection. It is mandatory to organize the downloaded variables into three separate files. One file must contains the wind information necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
 - 10m wind direction
 - 10m wind speed
 - Mean sea level pressure
+
 A second file must contains the following variables:
 - surface solar radiation downwards
 - 2m temperature
 - 2m relative humidity
 - total cloud cover
-necessary to compute air-sea heat flux.
-Finally 
+
+that are necessary to compute the air-sea heat flux. Finally if you want to include also air-sea mass flux that is the precipitation you need to download a third file with the following variable only: 
 - total_precipitation
 
-Using cdsapi:
-````
-import cdsapi
-c = cdsapi.Client()
-c.retrieve(
-    'reanalysis-era5-single-levels',
-    {
-        'product_type': 'reanalysis',
-        'variable': [
-            'depends on the input'
-        ],
-        'year': '2020',
-        'month': ['11','12'],
-        'day': [f'{i:02d}' for i in range(1,32)],
-        'time': [f'{i:02d}:00' for i in range(24)],
-        'area': [46,12,42,18],
-        'format': 'netcdf'
-    },
-    'era5_adr_2020.nc')
-````
-It is recommended to have one file for each one of the atmospheric forcing requirements, e.g.
-For Wind:
-    '10m_u_component_of_wind',
-    '10m_v_component_of_wind',
-    'mean_sea_level_pressure'
-For Heat:
-    '2m_temperature',
-    '2m_relative_humidity',
-    'surface_solar_radiation_downwards',
-    'total_cloud_cover'
-For Rain:
-    'total_precipitation'
-
+When selecting data from the CDS, choose: Data type "Reanalysis" and Product type "Analysis". Select also the year, months, days and time specific to you application.
 Then:
 
 Interpolate to model grid and convert to SHYFEM format using:
