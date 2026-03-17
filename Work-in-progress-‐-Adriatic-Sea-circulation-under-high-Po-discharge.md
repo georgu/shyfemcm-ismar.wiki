@@ -134,9 +134,8 @@ SHYFEM does not support structured NetCDF input files directly. Instead, it requ
 - conversion of units to SHYFEM conventions.
 - renaming of variables according to SHYFEM standards.
 
-These operations can be performed with the ````nc2fem```` tool. 
+These operations can be performed with the ````nc2fem```` tool. To view all available options, run:
 
-To view all available options, run:
 ````
 nc2fem -h
 ````
