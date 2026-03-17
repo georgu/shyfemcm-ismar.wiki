@@ -165,11 +165,10 @@ The ````-vars```` and ````-descrip```` option allows to convert the variables th
 ### Open boundary conditions from CMEMS reanlysis
 
 Products:
-
-tfile="med-cmcc-tem-rean-d"
-sfile="med-cmcc-sal-rean-d"
-lfile="med-cmcc-ssh-rean-h"
-vfile="med-cmcc-cur-rean-d"
+* tfile="med-cmcc-tem-rean-d"
+* sfile="med-cmcc-sal-rean-d"
+* lfile="med-cmcc-ssh-rean-h"
+* vfile="med-cmcc-cur-rean-d"
 
 
 Download via Copernicus Marine Toolbox:
