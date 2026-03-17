@@ -2,7 +2,7 @@ The Venice lagoon is characterized by a complex system of shallow areas subjecte
 
 We will see how to create a minimal simulation for this limited-area model. We will use the full multi-layer shallow water model although with simple physics and with idealized forcing conditions. We then run the test and see how to postprocess and plot the results.
 
-## Compilation options
+# Compilation options
 
 For this test, no specific library is needed for the compilation. Thanks to its semi-implicit timestepping, SHYFEM is quite fast for such a coarse resolution so we do not need MPI to speed up the simulation. The standard options in the ````Rules.make```` file are just fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the NETCDF library installed somewhere in your system. In the ````Rules.make```` file, set ````NETCDF = true````. Normally this is enough since the place where the netcdf files reside can be found automatically. However, if the libraries are in some non standard place the directory where the NETCDF files reside (include and libraries) must also be  indicated. You can normally find the directory by one of the following commands:
 ````
@@ -12,7 +12,7 @@ locate libnetcdff
 ````
 Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then compile SHYFEM.
 
-## Test directory and data
+# Test directory and data
 
 Once you have compiled SHYFEM, we create a separate folder that will contain the test-case. This folder can be anywhere. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data. The test-cases that are available when you download SHYFEM in ````testcases/examples```` are already organized with such a tree. We just copy the correct test folder:
 ````
@@ -48,7 +48,7 @@ okular plot.ps
 
 ![Screenshot from 2024-06-24 10-45-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/19fbd454-df79-488b-b952-2a12847b0e73)
 
-## The configuration file
+# The configuration file
 
 We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
 
@@ -225,7 +225,7 @@ $name
 $end
 ````
 
-## Run and plotting
+# Run and plotting
 
 You can finally run the code:
 ````
