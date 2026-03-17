@@ -2,7 +2,7 @@
 
 We will see how to create a minimal simulation for this realistic basin-scale model. We start by showing how to prepare the input data, how to run SHYFEM, finally how to postprocess the results.
 
-## Compilation options
+# Compilation options
 
 For this test, no additional libraries are required for compilation beyond the default ones. However, we will exploit multiple machines connected via MPI to parallelize the computation. In this setup, the mesh and the degrees of freedom are distributed; that is, each processor stores only a portion of the cells and associated degrees of freedom. No processor has access to the entire mesh and to the solution arrays.
 To run SHYFEM on distributed architecture, in the ````Rules.make```` file, 
@@ -29,7 +29,7 @@ ldconfig -p | grep libnetcdff
 Then compile SHYFEM normally.
 MPI is optional unless domain is very large.
 
-## Test directory structure
+# Test directory structure
 
 Create a clean directory with folders to download data, for the converted inputs, the grid and the simulations:
 ````
