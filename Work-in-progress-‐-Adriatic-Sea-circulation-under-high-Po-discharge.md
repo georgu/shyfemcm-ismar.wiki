@@ -132,11 +132,14 @@ When selecting data from the CDS, choose: Data type ````Reanalysis```` and Produ
 SHYFEM does not support structured NetCDF input files directly. Instead, it requires binary files with the ````.fem```` extension, where atmospheric data are already interpolated onto the SHYFEM unstructured grid. To convert CERRA data into SHYFEM-compatible format, the following steps are required:
 - interpolation onto the SHYFEM grid
 - conversion of units to SHYFEM conventions.
-- renaming of variables according to SHYFEM standards
-These operations can be performed with the ````nc2fem```` tool. To view all available options, run:
+- renaming of variables according to SHYFEM standards.
+These operations can be performed with the ````nc2fem```` tool. 
+
+To view all available options, run:
 ````
 nc2fem -h
 ````
+
 For this tutorial, the following unit conversions are required: the atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area $J m^{-2}$ to Watt per area $W m^{-2}$, total cloud cover from percentage to a $0-1$ range, and precipitation from $kg m^{-2} day^{-1}$ to $kg m^{-2} hours^{-1}$. The following bash file you can find an example on how to convert the downloaded CERRA data files into SHYFEM input files:
 
 ````
