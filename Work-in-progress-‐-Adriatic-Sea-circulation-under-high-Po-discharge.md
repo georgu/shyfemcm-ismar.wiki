@@ -112,21 +112,17 @@ This will give the river disharge file 'adriatic_discharge_2020.dat', the same c
 <img width="800" height="600" alt="river_discharge_Po" src="https://github.com/user-attachments/assets/8a1348ec-f747-4717-a707-3918e8cbfaf9" />
 
 
-2. Atmospheric forcing (ERA5 / CERRA)
-Variables required:
-
-Wind:
-- u10
-- v10
-- msl
-
-Heat:
-- surface_solar_radiation_downwards
-- 2m_temperature
-- 2m_relative_humidity
-- total_cloud_cover
-
-Rain:
+The atmospheric forcing data, for this kind of basin scale simulations is typically taken from the large scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. First you need to download data from https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. You can either download the using the website or from terminal using the API cdsapi. It is mandatory to download the variables into three different files. One file must contains the wind for momentum flux necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
+- 10m wind direction
+- 10m wind speed
+- Mean sea level pressure
+A second file must contains the following variables:
+- surface solar radiation downwards
+- 2m temperature
+- 2m relative humidity
+- total cloud cover
+necessary to compute air-sea heat flux.
+Finally 
 - total_precipitation
 
 Using cdsapi:
