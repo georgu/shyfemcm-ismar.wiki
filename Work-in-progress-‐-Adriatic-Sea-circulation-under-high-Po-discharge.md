@@ -113,20 +113,21 @@ This will give the river disharge file 'adriatic_discharge_2020.dat', the same c
 
 
 Atmospheric forcing data, for basin-scale simulations are typically obtained from large-scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. The data can be downloaded from the Copernicus Climate Data Store (CDS): https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. Data may be retrieved either through the web interface or via the CDS API (````cdsapi````) using a Python script. Example scripts are provided on the same webpage after manual variable selection. It is mandatory to organize the downloaded variables into three separate files. One file must contains the wind information necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
-- 10m wind direction
-- 10m wind speed
-- Mean sea level pressure
+- ````10m wind direction````
+- ````10m wind speed````
+- ````Mean sea level pressure````
 
 A second file must contains the following variables:
-- surface solar radiation downwards
-- 2m temperature
-- 2m relative humidity
-- total cloud cover
+- ````surface solar radiation downwards````
+- ````2m temperature````
+- ````2m relative humidity````
+- ````total cloud cover````
 
 that are necessary to compute the air-sea heat flux. Finally if you want to include also air-sea mass flux that is the precipitation you need to download a third file with the following variable only: 
-- total_precipitation
+- ````total_precipitation````
 
-When selecting data from the CDS, choose: Data type "Reanalysis" and Product type "Analysis". Select also the year, months, days and time specific to you application.
+When selecting data from the CDS, choose: Data type ````Reanalysis```` and Product type ````Analysis````. Additionally, specify the ````Year````, ````Month````, ````Day````, and ````Time```` according to your application.
+
 Then:
 
 Interpolate to model grid and convert to SHYFEM format using:
