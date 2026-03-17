@@ -117,23 +117,27 @@ Atmospheric forcing data, for basin-scale simulations are typically obtained fro
 - ````10m wind speed````
 - ````Mean sea level pressure````
 
-A second file must contains the following variables:
+A second file must contains the following variables that are necessary to compute the air-sea heat flux:
 - ````surface solar radiation downwards````
 - ````2m temperature````
 - ````2m relative humidity````
 - ````total cloud cover````
 
-that are necessary to compute the air-sea heat flux. Finally if you want to include also air-sea mass flux that is the precipitation you need to download a third file with the following variable only: 
+To include air–sea mass flux (precipitation), download a third file containing:
 - ````total_precipitation````
 
 When selecting data from the CDS, choose: Data type ````Reanalysis```` and Product type ````Analysis````. Additionally, specify the ````Year````, ````Month````, ````Day````, and ````Time```` according to your application.
 
-Then:
-
-Interpolate to model grid and convert to SHYFEM format using:
-- nc2fem 
-
-In the following bash file there is an example on how to convert the  downloaded data into SHYFEM input for each one of the atmpspheric files, note that it is needed to covert atmospheric temperature to degrees Celcius, the surface solar radiation to the average, total cloud cover to be in a 0-1 range, and the total precipitation is converted from accumulated precipitation.
+SHYFEM cannot read netcdf files in structured format but it uses binary files with ````.fem```` extension (````fem```` files) where the input data is interpolated onto the SHYFEM unstructured grid. A few operations are thus needed from CERRA to SHYFEM:
+- interpolation to the SHYFEM grid
+- conversion of units to the SHYFEM conventions.
+- rename of the variables to the SHYFEM convention
+To perform these operations you need the ````nc2fem```` tool. Try:
+````
+nc2fem -h
+````
+to view all the options. In our case it is needed to covert atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area (J m^{-2}) to Watt per area (W m^{-2}), total cloud cover to be in a 0-1 range, and the total precipitation is converted from accumulated precipitation.
+In the following bash file there is an example on how to convert the  downloaded data into SHYFEM input for each one of the atmospheric files.
 
 ````
 ####################################################
