@@ -63,10 +63,10 @@ okular plot.ps
 <img width="800" height="900" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/173ce391-d0a4-4258-8593-4d683222e2e5" />
 
 ## Data acquisition and preparation
-Compared to the previous Venice tutorial in which a synthetic tidal wave and constant temperature and salinity values were prescribed, here we take advantage of global/regional models, by downloading the data ad tailored it to our area of interest. The following steps are essential for this.
+Compared to the previous Venice tutorial in which a synthetic tidal wave and constant temperature and salinity values were prescribed, here we take advantage of global/regional models, by downloading the data based on our area of interest. The following steps are essential for this.
 
 ### Po River discharge and temperature from ARPAE SIMC
-River discharge is one of the main variables here, given that it will generate an horizontal push and drive the waters along the coast. For this case we will obtain the data from the Agenzia Regionale per la Prevenzione, l'Ambiente e l'energia dell´Emilia-Romagna (Arpae). The data can be download from: https://simc.arpae.it/dext3r/ From this you will get the Discharge (m³/s), Water temperature (°C), both from the station in Pontelagoscuro. 
+River discharge is one of the main variables here, given that it will generate an horizontal push and drive the waters along the coast. For this case we will obtain the data from the Agenzia Regionale per la Prevenzione, l'Ambiente e l'Energia dell´Emilia-Romagna (Arpae). The data can be download from: ````https://simc.arpae.it/dext3r/````. From this you will get the Discharge (m³/s), Water temperature (°C), both from the station in Pontelagoscuro, which will be out river boundary. 
 
 After receiving the data via email, you will need to convert it. The data from Dext3r have this format:
 ````
