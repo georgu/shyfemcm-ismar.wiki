@@ -113,7 +113,7 @@ This will give the river disharge file 'adriatic_discharge_2020.dat', the same c
 
 ### Atmospheric forcing from CERRA reanlysis
 
-Atmospheric forcing data, for basin-scale simulations are typically obtained from large-scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. The data can be downloaded from the Copernicus Climate Data Store (CDS): https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. Data may be retrieved either through the web interface or via the CDS API (````cdsapi````) using a Python script. Example scripts are provided on the same webpage after manual variable selection. It is mandatory to organize the downloaded variables into three separate files. One file must contains the wind information necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
+Atmospheric forcing data, for basin-scale simulations are typically obtained from large-scale reanalysis datasets such ERA5 or CERRA. In this tutorial we will use CERRA data. The data can be downloaded from the Copernicus Climate Data Store (CDS): https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=download. Data may be retrieved either manually through the web interface or via the CDS API (````cdsapi````) using a Python script. In case you want to use the python API, example scripts are provided on the same webpage after manual variable selection. It is mandatory to organize the downloaded variables into three separate files. One file must contains the wind information necessary to compute the air-sea momentum flux and the the meas-sea-level pressure:
 - ````10m wind direction````
 - ````10m wind speed````
 - ````Mean sea level pressure````
@@ -125,12 +125,12 @@ A second file must contains the following variables that are necessary to comput
 - ````total cloud cover````
 
 To include air–sea mass flux (precipitation), download a third file containing:
-- ````total_precipitation````
+- ````total precipitation````
 
 When selecting data from the CDS, choose: Data type ````Reanalysis```` and Product type ````Analysis````. Additionally, specify the ````Year````, ````Month````, ````Day````, and ````Time```` according to your application.
 
-SHYFEM does not support structured NetCDF input files directly. Instead, it requires binary files with the ````.fem```` extension, where atmospheric data are already interpolated onto the SHYFEM unstructured grid. To convert CERRA data into SHYFEM-compatible format, the following steps are required:
-- interpolation onto the SHYFEM grid
+SHYFEM does not support structured NetCDF input files directly. Instead, it requires binary files with the ````.fem```` extension. To convert CERRA data into SHYFEM-compatible format, the following steps are required:
+
 - conversion of units to SHYFEM conventions.
 - renaming of variables according to SHYFEM standards.
 
@@ -164,49 +164,38 @@ The ````-vars```` and ````-descrip```` option allows to convert the variables th
 
 ### Open boundary conditions from CMEMS reanlysis
 
-Products:
-* tfile="med-cmcc-tem-rean-d"
-* sfile="med-cmcc-sal-rean-d"
-* lfile="med-cmcc-ssh-rean-h"
-* vfile="med-cmcc-cur-rean-d"
+At the Otranto Strait we retrieve the boundary conditions from the regional reanlysis CMEMS. For our simulation, the required variables are: 
 
+- ````Sea level, hourly````
+- ````Currents, daily````
+- ````Salinity, daily````
+- ````Temperature, daily````
 
-Download via Copernicus Marine Toolbox:
+Each variable should be downloaded as a separate file. Data may be retrieved either manually through the web interface or the download procedure can be automated using the Copernicus Marine Toolbox. To proceed with the manual download, access the CMEMS webpage at https://data.marine.copernicus.eu/product/MEDSEA_MULTIYEAR_PHY_006_004/services. After selecting the variables, the geographic area, the time and depth ranges of interest, download one file for each variable. Alternatively, the Copernicus Marine Toolbox can be used to automate the procedure. Example scripts, based on the manual selection, are available on the same webpage.
 
-copernicusmarine subset \
-  --dataset-id med-cmcc-tem-rean-d \
-  --start-date 2020-11-01 \
-  --end-date 2020-12-31 \
-  --min-lon 12 --max-lon 20 \
-  --min-lat 39.5 --max-lat 46 \
-  --output tem.nc
+As for the atmospheric forcing, a conversion to the SHYFEM compatible input format ````.fem```` is necessary. This is realized with the ````nc2fem```` tool. In this case, it is sufficient to specify the CMEMS variable name, SHYFEM will automatically recognize it and change its decription to the SHYFEM convention:
 
+````
+nc2fem -unform -vars zos ${cmems_ssh_file}.nc
+mv out.fem ${cmems_ssh_file}.fem
+nc2fem -unform -vars uo,vo ${cmems_currents_file}.nc
+mv out.fem ${cmems_currents_file.fem
+nc2fem -unform -vars thetao ${cmems_temperature_file}.nc
+mv out.fem ${cmems_temperature_file}.fem
+nc2fem -unform -vars so ${cmems_salinity_file}.nc
+mv out.fem ${cmems_salinity_file}.fem
+````
 
-Repeat for salinity, currents, ssh.
+For the boundary conditions a further step is necessary to avoid dangerous inconsistencies between the land areas of the CMEMS dataset (where values are NaN) and the SHYFEM land boundary. Specifically, CMEMS data must be extrapolated over land pixels that fall within the SHYFEM domain. This is performed with the tool ````femelab```` together with the ````-regexpand 0```` option:
 
-4. Conversion to SHYFEM format
+````
+femelab -out -regexpand 0 ${cmems_ssh_file}.fem
+femelab -out -regexpand 0 ${cmems_currents_file}.fem
+femelab -out -regexpand 0 ${cmems_salinity_file}.fem
+femelab -out -regexpand 0 ${cmems_temperature_file}.fem
+````
 
-Use:
-
-nc2fem
-
-
-Example:
-
-nc2fem -var temp -grid GRID/adriatic_mesh.grd tem.nc tem.fem
-nc2fem -var salt -grid GRID/adriatic_mesh.grd sal.nc sal.fem
-nc2fem -var u    -grid GRID/adriatic_mesh.grd cur.nc u.fem
-nc2fem -var v    -grid GRID/adriatic_mesh.grd cur.nc v.fem
-nc2fem -var ssh  -grid GRID/adriatic_mesh.grd ssh.nc ssh.fem
-
-
-Explain:
-
-vertical interpolation
-
-temporal interpolation
-
-consistency with STR time window
+Now all the input file are generated in the correct format.
 
 ## The configuration file
 
