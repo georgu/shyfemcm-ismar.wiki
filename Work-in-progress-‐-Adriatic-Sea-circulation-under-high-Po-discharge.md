@@ -132,12 +132,15 @@ For this tutorial, the following unit conversions are required: the atmospheric 
 ````
 # Wind file
 ./nc2fem -unform -vars si10,wdir10,msl -descrp  windspeed,winddir,airp ${cerra_wind_file}.nc 
-# Heat file
+mv out.fem ${cerra_wind_file}.fem
+# Heat file, convert units using CDO, then convert to FEM format
 cdo -O expr,'t2m=t2m-273.15;ssrd=ssrd/3600.;r2=r2;tcc=tcc/100' ${cerra_heat_file}.nc  tmp.nc
 ./nc2fem -unform -vars ssrd,t2m,r2,tcc -descrp srad,airt,rhum,cc tmp.nc
 rm tmp.nc
+mv out.fem ${cerra_heat_file}.fem
 # Precipitation file
 ./nc2fem -unform -fact 24 -vars tp -descrp rain ${cerra_rain_file}.nc 
+mv out.fem ${cerra_rain_file}.fem
 
 ````
 
@@ -146,7 +149,7 @@ The ````-vars```` and ````-descrip```` option allows to convert the variables th
 
 ### Open boundary conditions from CMEMS reanlysis
 
-At the Otranto Strait we retrieve the boundary conditions from the regional reanlysis CMEMS. For our simulation, the required variables are: 
+At the Otranto Strait we retrieve the boundary conditions from the regional reanalysis CMEMS. For our simulation, the required variables are: 
 
 - ````Sea level, hourly````
 - ````Currents, daily````
@@ -155,7 +158,7 @@ At the Otranto Strait we retrieve the boundary conditions from the regional rean
 
 Each variable should be downloaded as a separate file. Data may be retrieved either manually through the web interface or the download procedure can be automated using the Copernicus Marine Toolbox. To proceed with the manual download, access the CMEMS webpage at https://data.marine.copernicus.eu/product/MEDSEA_MULTIYEAR_PHY_006_004/services. After selecting the variables, the geographic area, the time and depth ranges of interest, download one file for each variable. Alternatively, the Copernicus Marine Toolbox can be used to automate the procedure. Example scripts, based on the manual selection, are available on the same webpage.
 
-As for the atmospheric forcing, a conversion to the SHYFEM compatible input format ````.fem```` is necessary. This is realized with the ````nc2fem```` tool. In this case, it is sufficient to specify the CMEMS variable name, SHYFEM will automatically recognize it and change its decription to the SHYFEM convention:
+As for the atmospheric forcing, a conversion to the SHYFEM compatible input format ````.fem```` is necessary. This is realized with the ````nc2fem```` tool. In this case, it is sufficient to specify the CMEMS variable name, SHYFEM will automatically recognize it and change its description to the SHYFEM convention:
 
 ````
 nc2fem -unform -vars zos ${cmems_ssh_file}.nc
