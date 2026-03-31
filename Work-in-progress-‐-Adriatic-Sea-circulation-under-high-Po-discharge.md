@@ -143,22 +143,17 @@ nc2fem -h
 For this tutorial, the following unit conversions are required: the atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area $J m^{-2}$ to Watt per area $W m^{-2}$, total cloud cover from percentage to a $0-1$ range, and precipitation from $kg m^{-2} day^{-1}$ to $kg m^{-2} hours^{-1}$. The following bash file you can find an example on how to convert the downloaded CERRA data files into SHYFEM input files:
 
 ````
-####################################################
-# Convert nc to fem
-####################################################
-echo "-----------------------------------------------"
-echo "  Convertig CERRA netcdf to fem format - $var"
-echo "-----------------------------------------------"
-if [ $var == 'wind' ]; then
-    ./nc2fem -unform -vars si10,wdir10,msl -descrp  windspeed,winddir,airp $ofile.nc
-elif [ $var == 'heat' ]; then
-    cdo -O expr,'t2m=t2m-273.15;ssrd=ssrd/3600.;r2=r2;tcc=tcc/100' $ofile.nc tmp.nc
-    ./nc2fem -unform -vars ssrd,t2m,r2,tcc -descrp srad,airt,rhum,cc tmp.nc
-    rm tmp.nc
-elif [ $var == 'rain' ]; then
-    ./nc2fem -unform -fact 24 -vars tp -descrp rain $ofile.nc
-fi
+# Wind file
+./nc2fem -unform -vars si10,wdir10,msl -descrp  windspeed,winddir,airp ${cerra_wind_file}.nc 
+# Heat file
+cdo -O expr,'t2m=t2m-273.15;ssrd=ssrd/3600.;r2=r2;tcc=tcc/100' ${cerra_heat_file}.nc  tmp.nc
+./nc2fem -unform -vars ssrd,t2m,r2,tcc -descrp srad,airt,rhum,cc tmp.nc
+rm tmp.nc
+# Precipitation file
+./nc2fem -unform -fact 24 -vars tp -descrp rain ${cerra_rain_file}.nc 
+
 ````
+
 The ````-vars```` and ````-descrip```` option allows to convert the variables the name, ````-offset```` and ````-fact```` permits simple unit conversion. Note that preprocessing can also be performed using external tools such as ````cdo````. In this example, a mixed workflow is adopted, combining ````cdo```` operations with the SHYFEM tool ````nc2fem````.
 
 
