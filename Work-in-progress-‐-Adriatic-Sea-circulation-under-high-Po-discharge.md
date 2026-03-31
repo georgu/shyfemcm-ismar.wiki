@@ -164,7 +164,7 @@ As for the atmospheric forcing, a conversion to the SHYFEM compatible input form
 nc2fem -unform -vars zos ${cmems_ssh_file}.nc
 mv out.fem ${cmems_ssh_file}.fem
 nc2fem -unform -vars uo,vo ${cmems_currents_file}.nc
-mv out.fem ${cmems_currents_file.fem
+mv out.fem ${cmems_currents_file}.fem
 nc2fem -unform -vars thetao ${cmems_temperature_file}.nc
 mv out.fem ${cmems_temperature_file}.fem
 nc2fem -unform -vars so ${cmems_salinity_file}.nc
