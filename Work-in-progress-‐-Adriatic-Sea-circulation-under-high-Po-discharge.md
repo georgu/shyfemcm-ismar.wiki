@@ -60,7 +60,7 @@ gs plot.ps
 okular plot.ps
 ````
 
-<img width="800" height="900" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/173ce391-d0a4-4258-8593-4d683222e2e5" />
+<img width="800" height="800" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/173ce391-d0a4-4258-8593-4d683222e2e5" />
 
 ## Data acquisition and preparation
 Compared to the previous Venice tutorial in which a synthetic tidal wave and constant temperature and salinity values were prescribed, here we take advantage of global/regional models, by downloading the data based on our area of interest. The following steps are essential for this.
@@ -82,7 +82,7 @@ After receiving the data via email, you will need to convert it. The data from D
     1991-01-02 00:00:00+00:00,1991-01-03 00:00:00+00:00,790.0
     ...
 ````
-the CSV to a text file in SHYFEM format with date and time as: yyyy-mm-dd::HH:MM:DD, follow by the variable of the file, no headers are needed, for the water discharge:
+In SHYFEM a simple text fil can be used to impose river boundary conditions, the SHYFEM format for date and time is: ````yyyy-mm-dd::HH:MM:DD````, follow by the variable of the file, no headers are needed. For the water discharge we show this example of the correct format file:
 ````
     2020-11-01::00:00:00 2129.84
     2020-11-02::00:00:00 1821.98
