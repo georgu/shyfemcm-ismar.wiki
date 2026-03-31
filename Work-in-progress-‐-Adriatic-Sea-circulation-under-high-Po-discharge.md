@@ -63,17 +63,10 @@ okular plot.ps
 <img width="800" height="900" alt="out_bathymetry_grid_5" src="https://github.com/user-attachments/assets/173ce391-d0a4-4258-8593-4d683222e2e5" />
 
 ## Data acquisition and preparation
-This section is new compared to Venice. It is essential.
+Compared to the previous Venice tutorial in which a synthetic tidal wave and constant temperature and salinity values were prescribed, here we take advantage of global/regional models, by downloading the data ad tailored it to our area of interest. The following steps are essential for this.
 
 ### Po River discharge and temperature from ARPAE SIMC
-
-
-https://simc.arpae.it/dext3r/
-
-Download:
-Discharge (m³/s)
-Water temperature (°C)
-Station: Pontelagoscuro
+River discharge is one of the main variables here, given that it will generate an horizontal push and drive the waters along the coast. For this case we will obtain the data from the Agenzia Regionale per la Prevenzione, l'Ambiente e l'energia dell´Emilia-Romagna (Arpae). The data can be download from: https://simc.arpae.it/dext3r/ From this you will get the Discharge (m³/s), Water temperature (°C), both from the station in Pontelagoscuro. 
 
 After receiving the data via email, you will need to convert it. The data from Dext3r have this format:
 ````
@@ -94,12 +87,6 @@ the CSV to a text file in SHYFEM format with date and time as: yyyy-mm-dd::HH:MM
     2020-11-01::00:00:00 2129.84
     2020-11-02::00:00:00 1821.98
     2020-11-03::00:00:00 1617.5
-    2020-11-04::00:00:00 1494.29
-    2020-11-05::00:00:00 1400.68
-    2020-11-06::00:00:00 1324.19
-    2020-11-07::00:00:00 1269.32
-    2020-11-08::00:00:00 1238.58
-    2020-11-09::00:00:00 1215.26
     ...
 ````
 
