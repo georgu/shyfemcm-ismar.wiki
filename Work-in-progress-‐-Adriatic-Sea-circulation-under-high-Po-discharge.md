@@ -146,7 +146,7 @@ mv out.fem ${cerra_rain_file}.fem
 
 The ````-vars```` and ````-descrip```` option allows to convert the variables the name, ````-offset```` and ````-fact```` permits simple unit conversion. Note that preprocessing can also be performed using external tools such as ````cdo````. In this example, a mixed workflow is adopted, combining ````cdo```` operations with the SHYFEM tool ````nc2fem````.
 
-Before proceeding you can check the fem files by plotting them with the ````shyplot```` tool. To inquiry the variable to plot:
+Before proceeding you can check the fem files by plotting them with the ````shyplot```` tool. To inquiry the variable to plot append the name of the file, for example for the file containing information for the heat flux:
 ````
 shyplot ${cerra_heat_file}.fem
  total number of available variables:            4
@@ -156,11 +156,11 @@ shyplot ${cerra_heat_file}.fem
          3        24      humidity (relative)
          4        25      cloud cover
 ````
-
-
+Then plot the fem file:
 ````
-shyplot -varid 11 ${cerra_heat_file}.fem
+shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.fem
 ````
+You obtain a pdf file named ````plot.ps````. As seen in the previous tutorial, the file ````apn_adriatic_sea.str```` allows to fine tuning the plot choosing the colorbar, the contour lines, the plot area and other options. As an example, we provide a nice template for the air temperature which uses the inferno colorbar. The number of contour lines is specified through ````niso````. If ````niso```` is high the labels on the color bar become unreadable. Therefore you can use ````nctick```` to write only some of the values to the color bar.
 
 ### Open boundary conditions from CMEMS reanlysis
 
