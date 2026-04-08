@@ -260,5 +260,30 @@ Next come the physics. Bottom friction is computed using boundary layer theory (
         iturb = 1
 ````
 
-### The Boundary section
+### The section ````bound````
+
+Two open boundaries are present. One section per boundary is needed. The first boundary is the Otranto strait at which we set the water level ....
+````
+$bound1
+          kbound = 41099, 41107 41114 41120 41128 41134 41143 41150 41159 41167 
+            41174 41180 41187 41192 41199
+          ibtyp  = 1
+          boundn = '../input/adr/ssh_bnd_20201101-20210101.fem'
+          saltn  = '../input/adr/sal_bnd_20201101-20210101.fem'
+          tempn  = '../input/adr/tem_bnd_20201101-20210101.fem'
+          vel3dn = '../input/adr/cur_bnd_20201101-20210101.fem'
+          tnudge = 1800
+$end
+````
+
+````
+$bound2     ----  PO a Pontelagoscuro  ----
+        kbound = 43058 43630
+        ibtyp  = 2
+        boundn = '../input/rivers/discharge_po_pontelagoscuro.dat'
+        tempn  = '../input/rivers/temperature_po.dat'
+        salt   = 1
+$end
+````
+
 Nodes from East to West
