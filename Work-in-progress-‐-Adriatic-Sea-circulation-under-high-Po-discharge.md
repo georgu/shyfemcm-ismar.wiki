@@ -162,6 +162,10 @@ shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.fem
 ````
 You obtain a pdf file named ````plot.ps````. As seen in the previous tutorial, the file ````apn_adriatic_sea.str```` allows to fine tuning the plot choosing the colorbar, the contour lines, the plot area and other options. As an example, we provide a nice template for the air temperature which uses the inferno colorbar. The number of contour lines is specified through ````niso````. If ````niso```` is high the labels on the color bar become unreadable. Therefore you can use ````nctick```` to write only some of the values to the color bar.
 
+<img width="850" height="1100" alt="wind" src="https://github.com/user-attachments/assets/620b781d-9896-4a90-86da-4ab6c2029fb7" />
+
+
+
 ### Open boundary conditions from CMEMS reanlysis
 
 At the Otranto Strait we retrieve the boundary conditions from the regional reanalysis CMEMS. For our simulation, the required variables are: 
