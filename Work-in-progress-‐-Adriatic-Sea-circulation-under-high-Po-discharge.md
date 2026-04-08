@@ -149,6 +149,12 @@ The ````-vars```` and ````-descrip```` option allows to convert the variables th
 Before proceeding you can check the fem files by plotting them with the ````shyplot```` tool. To inquiry the variable to plot:
 ````
 shyplot ${cerra_heat_file}.fem
+ total number of available variables:            4
+    varnum     varid      varname
+         1        22      solar radiation
+         2        23      air temperature
+         3        24      humidity (relative)
+         4        25      cloud cover
 ````
 
 
