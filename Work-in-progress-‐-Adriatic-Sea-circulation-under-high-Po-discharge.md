@@ -146,6 +146,15 @@ mv out.fem ${cerra_rain_file}.fem
 
 The ````-vars```` and ````-descrip```` option allows to convert the variables the name, ````-offset```` and ````-fact```` permits simple unit conversion. Note that preprocessing can also be performed using external tools such as ````cdo````. In this example, a mixed workflow is adopted, combining ````cdo```` operations with the SHYFEM tool ````nc2fem````.
 
+Before proceeding you can check the fem files by plotting them with the ````shyplot```` tool. To inquiry the variable to plot:
+````
+shyplot ${cerra_heat_file}.fem
+````
+
+
+````
+shyplot -varid 11 ${cerra_heat_file}.fem
+````
 
 ### Open boundary conditions from CMEMS reanlysis
 
