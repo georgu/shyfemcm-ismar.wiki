@@ -203,7 +203,7 @@ Now all the input file are generated in the correct format.
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. This file has already been presented in the Venice Lagoon tutorial. Here, we only discuss the parameters that were not previously introduced.
 
 ### The section ````title````
 
@@ -218,20 +218,32 @@ $end
 
 ### The section ````para````
 
-The para section specifies the simulation start/final time, the timestep, all the model, physics and the numerical options.
-We start by providing the initial and final dates of the simulation:
+The para section specifies the simulation start/final time, the timestep, all the model, physics and the numerical options. The time-related settings (initial and final times, time-stepping options, and output frequency) have already been discussed. Two additional output frequencies have been introduced: one with the suffix ````flx````, used to output the solution along a cross-section, and another with the suffix ````rst````, used for restart files. Both outputs will be discussed later.
+
 ````
 &para
-	date   = '2020-01-01::00:00:00'	time   = 000000
-	itanf  = '2020-11-01::01:00:00'	itend = '2020-12-31::23'
 
-	itsplt = 2 	coumax = 0.90 	idtsyn = '1h'
-	
-	idt    = '50s'		idtmin = 0.1
+        date   = '2020-01-01::00:00:00'     time   = 000000
+        itanf  = '2020-11-01::01:00:00'     itend = '2020-12-31::23'
 
-	itmout = '2020-11-01::02:00:00'	idtout = '1h' 
-	itmext = '2020-11-01::02:00:00'	idtext = '1h'
-	itmcon = '2020-11-01::02:00:00'	idtcon = '1h'
+        itsplt = 2  coumax = 0.90     idtsyn = '1h'
+      
+        idt    = '50s'          idtmin = 0.1
+
+        itmout = '2020-11-01::02:00:00'     idtout = '1h' 
+        itmext = '2020-11-01::02:00:00'     idtext = '1h'
+        itmcon = '2020-11-01::02:00:00'     idtcon = '1h'
+        itmflx = '2020-11-01::02:00:00'     idtflx = '1h'      
+        itmrst = '2020-11-01::02:00:00'     idtrst = '700h'
+````
+
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here since we want to run the full model. We set no linearizations in the mass equation ````iclin=1```` and we include non-linear advection in the momentum equation as well ````ilin=1````. Density gradients between different water masses is high due to the freshwater discharge. We thus include such thermal effects by computing the so-called "internal pressure gradient" term into the model or ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````. We activate also horizontal diffusivity for salinity and temperature with the horizontal diffusion parameter ````shpar```` and ````thpar````. The horizontal diffusivity is set to 0.2.
+
+````
+        iclin  = 0  ilin   = 0
+        ibarcl = 1  
+        isalt  = 1  shpar  = 0.2
+        itemp  = 1  thpar  = 0.2
 ````
 
 ### The Boundary section
