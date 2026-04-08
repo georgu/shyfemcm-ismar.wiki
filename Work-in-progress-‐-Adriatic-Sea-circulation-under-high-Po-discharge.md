@@ -239,11 +239,25 @@ The para section specifies the simulation start/final time, the timestep, all th
 
 We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here since we want to run the full model. We set no linearizations in the mass equation ````iclin=1```` and we include non-linear advection in the momentum equation as well ````ilin=1````. Thermal effects driven by density gradients must be considered when river freshwater interacts with coastal waters. These effects are included by computing the so-called internal pressure gradient term in the model (i.e., setting ````ibarcl = 1````). The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````. We activate also horizontal diffusivity for salinity and temperature with the horizontal diffusion parameter ````shpar```` and ````thpar````. The horizontal diffusivity is set to 0.2.
 
+
 ````
         iclin  = 0  ilin   = 0
         ibarcl = 1  
         isalt  = 1  shpar  = 0.2
         itemp  = 1  thpar  = 0.2
+````
+
+Next come the physics. Bottom friction is computed using boundary layer theory (````ireib=6````) by prescribing the roughness length (````czdef = 0.006````), which is more appropriate for multi-layer models. For surface momentum forcing, SHYFEM implements the standard quadratic bulk formula. With ````itdrag = 4````, the wind drag coefficient is computed by the COARE3 air–sea physics package. Since the CERRA wind data has been provided in Cartesian components, we select ````iwtype = 1```` to read the wind in Cartesian coordinates (m/s), rather than in polar form, for which ````iwtype = 3```` would be required. For the parameterization of surface heat fluxes, the COARE3 formulation is selected (````iheat = 6````). Note that ````itdrag = 4```` is only permitted when ````iheat = 6````. Surface mass fluxes, in particular evaporation, can be included with ````ievap=1```` and it is parametrized internally. These parameterizations require additional data, which, as shown in the Venice Lagoon tutorial, are provided in a separate section. Vertical viscosity and diffusivity are computed using the well-known GOTM turbulence model (iturb = 1), which represents the state of the art available in SHYFEM. The GOTM scheme requires a configuration file, which is also provided in the data section.
+
+````
+        ireib  = 6  czdef  = 0.006
+        iwtype = 1  itdrag = 4
+
+        iheat  = 6  hdecay = 2      botabs = 0
+
+        ievap = 1
+      
+        iturb = 1
 ````
 
 ### The Boundary section
