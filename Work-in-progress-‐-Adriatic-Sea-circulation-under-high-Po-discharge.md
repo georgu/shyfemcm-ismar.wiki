@@ -210,9 +210,9 @@ We have to prepare the configuration file that in SHYFEM has an extension ````.s
 The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
 $title
-        venice_lagoon
-        venlag
-        GRID/venlag62
+	Adriatic Sea with Po discharge nov-dec 2020 - Wiki
+        adrpo_nov_2020
+	../grid/def7_geo.grd
 $end
 ````
 
@@ -222,8 +222,16 @@ The para section specifies the simulation start/final time, the timestep, all th
 We start by providing the initial and final dates of the simulation:
 ````
 &para
-        date   = '2014-08-01'   time   = 0
-        itanf  = '2014-08-01'   itend  = '2014-08-02'
+	date   = '2020-01-01::00:00:00'	time   = 000000
+	itanf  = '2020-11-01::01:00:00'	itend = '2020-12-31::23'
+
+	itsplt = 2 	coumax = 0.90 	idtsyn = '1h'
+	
+	idt    = '50s'		idtmin = 0.1
+
+	itmout = '2020-11-01::02:00:00'	idtout = '1h' 
+	itmext = '2020-11-01::02:00:00'	idtext = '1h'
+	itmcon = '2020-11-01::02:00:00'	idtcon = '1h'
 ````
 
 ### The Boundary section
