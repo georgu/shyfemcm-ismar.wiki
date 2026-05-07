@@ -329,7 +329,7 @@ The model produces:
 * `adrpo_nov_2020.ts.shy` -> Temperature and salinity (Salinity varid=11, Temperature varid=12)
 * `adrpo_nov_2020.ext` -> Observation points
 * `adrpo_nov_2020.flx` -> Cross-sections
-* `adrpo_nov_2020.rst` -> Restart file wit
+* `adrpo_nov_2020.rst` -> Restart file
 
 ---
 
@@ -346,7 +346,7 @@ irestart = 1
 
 3. Provide correct restart file
 
-This allows splitting long simulations into manageable segments.
+This allows to restart a simulation from a desired point, or in case simulation fails, then the rest can be run from this point on.
 
 ---
 
