@@ -287,4 +287,30 @@ $end
 ````
 In SHYFEM there are 2 types of boundaries: levels and discharge. For this tutorial we are using both separately, water levels (ibtyp=1) for the sea open boundary (CMEMS dataset) and discharge (ibtyp=2) for the river. For sality (saltn), temperature (saltn) and currents (vel3dn), SHYFEM reads the files that contain the values for the respective boundary condition. 
 
+### The section ````name````
+This section links external atmospheric forcing files and the turbulence model for the current simulation.
+````
+gotmpa = '../input/gotmturb.nml'
+wind    = '../input/meteo/wind_CERRA_20191201-20201231.fem'
+qflux   = '../input/meteo/heat_CERRA_20191201-20201231.fem'
+rain    = '../input/meteo/rain_CERRA_20191201-20201231.fem'
+````
+
+### The section ````extra````
+This section defines point time-series output locations.
+````
+$extra
+        43678 '1_Ravenna'
+        43708 '2_Porto_Garibaldi'
+        40476 '3_NorthAdriatic_Centre'
+$end
+````
+
+### The section ````flux````
+This section defines a cross-sectional flux diagnostic.
+````
+$flux
+  43820 39332 ... 40789 'nort_adriatic'
+$end
+````
 
