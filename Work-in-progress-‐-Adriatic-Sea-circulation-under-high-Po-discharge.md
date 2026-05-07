@@ -325,11 +325,11 @@ shyfem adrpo_nov_2020.str
 
 The model produces:
 
-* `adrpo_nov_2020.hydro.shy`
-* `adrpo_nov_2020.ts.shy`
-* `adrpo_nov_2020.ext`
-* `adrpo_nov_2020.flx`
-* Restart files (`.rst`)
+* `adrpo_nov_2020.hydro.shy` -> Water level and currents (Water Level varid=1, Velocity varid=2)
+* `adrpo_nov_2020.ts.shy` -> Temperature and salinity (Salinity varid=11, Temperature varid=12)
+* `adrpo_nov_2020.ext` -> Observation points
+* `adrpo_nov_2020.flx` -> Cross-sections
+* `adrpo_nov_2020.rst` -> Restart file wit
 
 ---
 
