@@ -310,7 +310,87 @@ $end
 This section defines a cross-sectional flux diagnostic.
 ````
 $flux
-  43820 39332 ... 40789 'nort_adriatic'
+  43820 39332 ... 40789 'north_adriatic'
 $end
 ````
+---
+
+# Running the model
+
+Once the STR file is complete, run:
+
+```
+shyfem adrpo_nov_2020.str
+```
+
+The model produces:
+
+* `adrpo_nov_2020.hydro.shy`
+* `adrpo_nov_2020.ts.shy`
+* `adrpo_nov_2020.ext`
+* `adrpo_nov_2020.flx`
+* Restart files (`.rst`)
+
+---
+
+# Restart capability
+
+If the simulation stops or must be continued:
+
+1. Modify `itanf` to restart time
+2. Set:
+
+```
+irestart = 1
+```
+
+3. Provide correct restart file
+
+This allows splitting long simulations into manageable segments.
+
+---
+
+# Post-processing reminder
+
+Hydrodynamics:
+
+```
+shyplot -varid 2 -layer 1 adrpo_nov_2020.hydro.shy
+```
+
+Surface salinity:
+
+```
+shyplot -varid 11 -layer 1 adrpo_nov_2020.ts.shy
+```
+
+Convert to NetCDF:
+
+```
+shyelab -outformat nc -reg 1000 adrpo_nov_2020.hydro.shy
+```
+
+---
+
+# Final check — parameters you used correctly
+
+You did use:
+
+* Coriolis (`icor`)
+* Spherical coordinates (`isphe`)
+* TVD advection (`itvd=2`)
+* GOTM turbulence
+* Boundary nudging
+* Adaptive timestep
+* Restart files
+* Flux diagnostics
+
+Your STR is consistent for a basin-scale baroclinic Adriatic simulation.
+
+---
+
+If you want, next we can:
+
+* Tighten the text to match the exact tone of the Venice wiki (more concise, less interpretative),
+* Or create a short final “Expected physical behaviour during Nov–Dec 2020 flood” section to close the tutorial properly.
 
