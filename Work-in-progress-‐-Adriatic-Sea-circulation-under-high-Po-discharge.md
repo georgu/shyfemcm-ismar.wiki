@@ -285,4 +285,6 @@ $bound2     ----  PO a Pontelagoscuro  ----
         salt   = 0.1
 $end
 ````
+In SHYFEM there are 2 types of boundaries: levels and discharge. For this tutorial we are using both separately, water levels (ibtyp=1) for the sea open boundary (CMEMS dataset) and discharge (ibtyp=2) for the river. For sality (saltn), temperature (saltn) and currents (vel3dn), SHYFEM reads the files that contain the values for the respective boundary condition. 
+
 
