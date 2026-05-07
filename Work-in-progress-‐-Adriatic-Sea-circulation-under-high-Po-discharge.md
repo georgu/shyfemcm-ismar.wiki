@@ -371,26 +371,3 @@ shyelab -outformat nc -reg 1000 adrpo_nov_2020.hydro.shy
 ```
 
 ---
-
-# Final check — parameters you used correctly
-
-You did use:
-
-* Coriolis (`icor`)
-* Spherical coordinates (`isphe`)
-* TVD advection (`itvd=2`)
-* GOTM turbulence
-* Boundary nudging
-* Adaptive timestep
-* Restart files
-* Flux diagnostics
-
-Your STR is consistent for a basin-scale baroclinic Adriatic simulation.
-
----
-
-If you want, next we can:
-
-* Tighten the text to match the exact tone of the Venice wiki (more concise, less interpretative),
-* Or create a short final “Expected physical behaviour during Nov–Dec 2020 flood” section to close the tutorial properly.
-
