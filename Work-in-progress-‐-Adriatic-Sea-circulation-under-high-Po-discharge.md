@@ -316,7 +316,7 @@ $flux
 $end
 ````
 
-*Please note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters.*
+*Please note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters.
 ---
 
 # Running the model
