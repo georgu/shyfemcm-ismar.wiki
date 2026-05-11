@@ -297,7 +297,7 @@ rain    = '../input/meteo/rain_CERRA_20191201-20201231.fem'
 ````
 
 ### The section ````extra````
-This section defines point time-series output locations. Note that the point outputs will not have this name, but a continuous numbering based on this list, also depending on your configuration file you will get hydrodynamics and tracers outputs. For each declared observation point you need the number of the node in the grid and a name, like here:
+This section defines point time-series output locations. Note that the point outputs will not have this name, but a continuous numbering based on this list, also depending on your configuration file you will get hydrodynamics and tracers outputs. For each declared observation point you need the number of the node in the grid and a name ```#Node #Name```, like here:
 ````
 $extra
         43678 '1_Ravenna'
