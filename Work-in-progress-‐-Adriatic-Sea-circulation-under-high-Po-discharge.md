@@ -297,7 +297,7 @@ rain    = '../input/meteo/rain_CERRA_20191201-20201231.fem'
 ````
 
 ### The section ````extra````
-This section defines point time-series output locations. Note that the point outputs will not have this name, but a continuous numbering based on this list, also depending on your configuration file you will get hydrodynamics and tracers outputs. For each declared observation point you need the number of the node in the grid and a name ```#Node #Name```, like here:
+This section defines point time-series output locations. Note that the point outputs will not have this name, but a continuous numbering based on this list, also depending on your configuration file you will get hydrodynamics and tracers outputs. For each declared observation point you need the number of the node in the grid, a space and a name: ```#Node #Name```. Here is the example for the tutorial:
 ````
 $extra
         43678 '1_Ravenna'
@@ -307,7 +307,7 @@ $end
 ````
 
 ### The section ````flux````
-This section defines a cross-sectional flux diagnostic. As with the previous section, the output will follow the list order, not the name, the difference here is that to obtain a cross section you have to declare the points following the order you are giving. In this example we do the cross-section in the middle of the Adriatic:
+This section defines a cross-sectional flux diagnostic. As with the previous section, the output will follow the list order, not the name, the difference here is that to obtain a cross section you have to declare the points following the order you are giving. A list of nodes is giving separating them by a space, and finishing with a name:  ```#Node #Node #Node #Node ...#Name```. Here is the example for the tutorial, in this example we do the cross-section in the norther part of the Adriatic:
 ````
 $flux
   43820 39332 42539 42098 43208 39424 44213 40103 39601 39302 43631 41726
@@ -316,7 +316,7 @@ $flux
 $end
 ````
 
-Please note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters. 
+*Please note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters.*
 ---
 
 # Running the model
