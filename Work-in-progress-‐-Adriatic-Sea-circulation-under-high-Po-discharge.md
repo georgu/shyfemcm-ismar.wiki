@@ -307,7 +307,7 @@ $end
 ````
 
 ### The section ````flux````
-This section defines a cross-sectional flux diagnostic. As with the previous section, the output will follow the list order, not the name, the difference here is that to obtain a cross section you have to declare the points following the order you are giving. A list of nodes is giving separating them by a space, and finishing with a name:  ```#Node #Node #Node #Node ...#Name```. Here is the example for the tutorial, in this example we do the cross-section in the norther part of the Adriatic:
+This section defines a cross-sectional flux diagnostic. As with the previous section, the output will follow the list order, not the name, the difference here is that to obtain a cross section you have to declare the points following the order you are giving. A list of nodes is giving separating them by a space, and finishing with a name:  ```#Node #Node #Node #Node... #Name```. Here is the example for the tutorial, in this example we do the cross-section in the norther part of the Adriatic:
 ````
 $flux
   43820 39332 42539 42098 43208 39424 44213 40103 39601 39302 43631 41726
@@ -315,8 +315,8 @@ $flux
   42261 43928 43278 40789 'nort_adriatic'
 $end
 ````
+Note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters.
 
-*Please note that there is a maximum length that SHYFEM can read in the input files, that is why we keep the number of columns below 120 characters.
 ---
 
 # Running the model
