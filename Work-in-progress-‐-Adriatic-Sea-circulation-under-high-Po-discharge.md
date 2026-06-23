@@ -247,11 +247,11 @@ We move to the model, with a series of parameters that activate/deactivate certa
         itemp  = 1  thpar  = 0.2
 ````
 
-Next come the physics. Bottom friction is computed using boundary layer theory (````ireib=6````) by prescribing the roughness length (````czdef = 0.006````), which is more appropriate for multi-layer models. Bottom friction was parameterized using the roughness-length formulation implemented in SHYFEM, recommended for three-dimensional simulations. In this approach, the drag coefficient is dynamically computed from the bottom roughness length ````λ```` and the local water depth ````H````, allowing a physically consistent representation of bottom stress under varying flow conditions:
+Next come the physics. Bottom friction is computed using boundary layer theory (````ireib=6````) by prescribing the roughness length (````czdef = 0.006````), which is more appropriate for multi-layer models. This formulation is implemented in SHYFEM, the drag coefficient is dynamically computed from the bottom roughness length ````λ```` and the local water depth ````H````, allowing a physically consistent representation of bottom stress under varying flow conditions:
 ````C=(0.4/log⁡((λ+0.5H)/λ) )^2````
 and the friction term is expressed as:
 ````R=C |u|/H````
-This formulation is particularly suitable for shallow and morphologically complex environments such as river branches and coastal lagoons (Maicu et al., 2018; Bellafiore et al., 2019).
+This formulation is also suitable for shallow and morphologically complex environments such as river branches and coastal lagoons (Maicu et al., 2018; Bellafiore et al., 2019).
 
 For surface momentum forcing, SHYFEM implements the standard quadratic bulk formula. With ````itdrag = 4````, the wind drag coefficient is computed by the COARE3 air–sea physics package. Since the CERRA wind data has been provided in Cartesian components, we select ````iwtype = 1```` to read the wind in Cartesian coordinates (m/s), rather than in polar form, for which ````iwtype = 3```` would be required. For the parameterization of surface heat fluxes, the COARE3 formulation is selected (````iheat = 6````). Note that ````itdrag = 4```` is only permitted when ````iheat = 6````. Surface mass fluxes, in particular evaporation, can be included with ````ievap=1```` and it is parametrized internally. These parameterizations require additional data, which, as shown in the Venice Lagoon tutorial, are provided in a separate section. Vertical viscosity and diffusivity are computed using the well-known GOTM turbulence model (iturb = 1), which represents the state of the art available in SHYFEM. The GOTM scheme requires a configuration file, which is also provided in the data section.
 
