@@ -27,7 +27,33 @@ Verify NetCDF:
 ldconfig -p | grep libnetcdff
 ````
 Then compile SHYFEM normally.
-MPI is optional unless domain is very large.
+Grid partition and MPI are optional. But we will use both, since this test case have 26410 elements. To check that use have Fortran compiler and MPI, you can simply run this command in the terminal:
+````
+for c in gfortran mpif90; do p=$c; [ $c = mpif90 ]&&p=mpich; command -v $c>/dev/null||{ sudo apt update&&sudo apt install -y $p; }; done
+````
+This last command checks if you have installed the necessary tools,and if not, it installs them.
+And for METIS, the use can implement the following code in a bash file, we first recommend to change 'tst' to the current directory of installation, since this will also be used for the Rules.Make:
+````
+#!/bin/bash
+set -e
+tst="..."
+M="$tst/models/METIS-1"
+S="$M/metis-5.1.0"
+I="$tst/models/metis_install"
+[ -d $M ]||git clone https://github.com/xijunke/METIS-1.git $M
+cd $M
+[ -f metis-5.1.0.tar.gz ]&&tar -xzf metis-5.1.0.tar.gz
+cd $S
+make clean; make config; make -j$(nproc)
+mkdir -p build/Linux-x86_64
+rm -rf $I; mkdir -p $I/include $I/lib
+find . -name "*.h" -exec cp {} $I/include/ \; 2>/dev/null
+find . -name "*.so*" -o -name "*.a" -exec cp {} $I/lib/ \; 2>/dev/null
+find build -name "*.so*" -o -name "*.a" -exec cp {} $I/lib/ \; 2>/dev/null
+find programs -name "*.so*" -o -name "*.a" -exec cp {} $I/lib/ \; 2>/dev/null
+[ -f $I/include/metis.h ]&&[ -n "$(find $I/lib -name '*metis*')" ]||exit 1
+````
+The previous shell script downloads METIS from GitHub, then compiles it, at the end checks if all was installed correctly.
 
 # Test directory structure
 
