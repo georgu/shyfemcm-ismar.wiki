@@ -197,8 +197,6 @@ You obtain a pdf file named ````plot.ps````. As seen in the previous tutorial, t
 
 <img width="650" height="900" alt="wind" src="https://github.com/user-attachments/assets/620b781d-9896-4a90-86da-4ab6c2029fb7" />
 
-
-
 ### Open boundary conditions from CMEMS reanlysis
 
 At the Otranto Strait we retrieve the boundary conditions from the regional reanalysis CMEMS. For our simulation, the required variables are: 
