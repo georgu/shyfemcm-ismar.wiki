@@ -94,7 +94,7 @@ okular plot.ps
 Compared to the previous Venice tutorial in which a synthetic tidal wave and constant temperature and salinity values were prescribed, here we take advantage of global/regional models, by downloading the data based on our area of interest. The following steps are essential for this.
 
 ### Po River discharge and temperature from ARPAE SIMC
-River discharge is one of the main variables here, given that it will generate an horizontal push and drive the waters along the coast. For this case we will obtain the data from the Agenzia Regionale per la Prevenzione, l'Ambiente e l'Energia dell´Emilia-Romagna (Arpae). The data can be download from: ````https://simc.arpae.it/dext3r/````. From this you will get the Discharge (m³/s), Water temperature (°C), both from the station in Pontelagoscuro, which will be out river boundary. 
+River discharge is one of the main variables here, given that it will generate an horizontal push and drive the waters along the coast. For this case we will obtain the data from the Agenzia Regionale per la Prevenzione, l'Ambiente e l'Energia dell´Emilia-Romagna (Arpae). The data can be download from: ````https://simc.arpae.it/dext3r/````. From this you will get the Discharge (m³/s), Water temperature (°C), both from the station in Pontelagoscuro, which will be our river boundary. For this test case we will be using the dates from 2020-11-01 to 2021-01-01, so a total of 2 months.
 
 After receiving the data via email, you will need to convert it. The data from Dext3r have this format:
 ````
@@ -110,7 +110,7 @@ After receiving the data via email, you will need to convert it. The data from D
     1991-01-02 00:00:00+00:00,1991-01-03 00:00:00+00:00,790.0
     ...
 ````
-In SHYFEM a simple text fil can be used to impose river boundary conditions, the SHYFEM format for date and time is: ````yyyy-mm-dd::HH:MM:DD````, follow by the variable of the file, no headers are needed. For the water discharge we show this example of the correct format file:
+In SHYFEM a simple text file (with the correct format) can be used to impose river boundary conditions, the SHYFEM format for date and time is: ````yyyy-mm-dd::HH:MM:DD````, follow by the variable of the file, no headers are needed (but lines starting with # are treated as comments). For the water discharge we show this example of the correct format file:
 ````
     2020-11-01::00:00:00 2129.84
     2020-11-02::00:00:00 1821.98
@@ -118,7 +118,7 @@ In SHYFEM a simple text fil can be used to impose river boundary conditions, the
     ...
 ````
 
-Convert to SHYFEM river format, can be done manually to match the SHYFEM data format, or by using a Python script e.g. 
+Convert to SHYFEM river format, can be done manually to match the SHYFEM data format by using a text editor (e.g. gedit, vim, notepad++, excel) or if user is more experienced, using a Python script that is build easily with AI e.g. 
 ````
     python3 dext3r2shyfem.py dexter-8c09b513-a50b-4a17-9708-db683d012442.csv adriatic_discharge_2020.dat "3"
 ````
