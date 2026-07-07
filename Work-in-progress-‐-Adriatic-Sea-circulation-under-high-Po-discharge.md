@@ -50,7 +50,7 @@ The grid can be downloaded here: def7_geo.grd
 Is an unstructured grid of the whole Adriatic Sea.
 Which can be plotted as:
 ````
-shyplot grid/def7_geo.grd 
+./shyplot grid/def7_geo.grd 
 ````
 
 The grid can be visualized using this commands:
@@ -148,7 +148,7 @@ The ````-vars```` and ````-descrip```` option allows to convert the variables th
 
 Before proceeding you can check the fem files by plotting them with the ````shyplot```` tool. To inquiry the variable to plot append the name of the file, for example for the file containing information for the heat flux:
 ````
-shyplot ${cerra_heat_file}.fem
+./shyplot ${cerra_heat_file}.fem
  total number of available variables:            4
     varnum     varid      varname
          1        22      solar radiation
@@ -158,7 +158,7 @@ shyplot ${cerra_heat_file}.fem
 ````
 Then plot the fem file:
 ````
-shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.fem
+./shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.fem
 ````
 You obtain a pdf file named ````plot.ps````. As seen in the previous tutorial, the file ````apn_adriatic_sea.str```` allows to fine tuning the plot choosing the colorbar, the contour lines, the plot area and other options. As an example, we provide a nice template for the air temperature which uses the inferno colorbar. The number of contour lines is specified through ````niso````. If ````niso```` is high the labels on the color bar become unreadable. Therefore you can use ````nctick```` to write only some of the values to the color bar.
 
@@ -328,7 +328,7 @@ Note that there is a maximum length that SHYFEM can read in the input files, tha
 Once the STR file is complete, run:
 
 ```
-shyfem adrpo_nov_2020.str
+./shyfem adrpo_nov_2020.str
 ```
 
 The model produces:
@@ -363,19 +363,19 @@ This allows to restart a simulation from a desired point, or in case simulation 
 Hydrodynamics:
 
 ```
-shyplot -varid 2 -layer 1 adrpo_nov_2020.hydro.shy
+./shyplot -varid 2 -layer 1 adrpo_nov_2020.hydro.shy
 ```
 
 Surface salinity:
 
 ```
-shyplot -varid 11 -layer 1 adrpo_nov_2020.ts.shy
+./shyplot -varid 11 -layer 1 adrpo_nov_2020.ts.shy
 ```
 
 Convert to NetCDF:
 
 ```
-shyelab -outformat nc -reg 1000 adrpo_nov_2020.hydro.shy
+./shyelab -outformat nc -reg 1000 adrpo_nov_2020.hydro.shy
 ```
 
 ---
