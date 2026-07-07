@@ -33,11 +33,11 @@ ln -s /path/to/shyfem/fembin/grid grid
 ````
 to visualize the mesh with the associated bathymetry:
 ````
-grid -fc7 GRID/venlag62.grd
+./grid -fc7 GRID/venlag62.grd
 ````
 By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, we can appreciate that the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics. Eventually you can nicely plot the grid for your reports with the command:
 ````
-shyplot GRID/venlag62.grd 
+./shyplot GRID/venlag62.grd 
 ````
 A pdf file namend ````plot.ps```` will be created. You can open it with the Document Viewer, Ghostscript or Okular, by typing one of the following commands:
 ````
@@ -229,28 +229,28 @@ $end
 
 You can finally run the code:
 ````
-shyfem venlag.str
+./shyfem venlag.str
 ````
 The run should take some minutes. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file ````venlag.ts.shy```` with the tracers.
 
 We can quickly plot the solution with the ````shyplot```` command. Let's have a look to it:
 ````
-shyplot -h
+./shyplot -h
 ````
 and
 ````
-shyplot -info venlag.hydro.shy
+./shyplot -info venlag.hydro.shy
 ````
 the ````varid```` option specifies the variable to be plot. ````varid=1```` stands for the free-surface, ````varid=2```` for the velocity (you can check other correspondences from the above ````-info```` command). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
 ````
-shyplot -varid 2 -layer 1 venlag.hydro.shy  apn_venice_lagoon.str
+./shyplot -varid 2 -layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
 A plot.ps file is created as shown before. You can open it and visualize the result! Similarly we can plot salinity and temperature fields. Note that if another plot.ps file is present in the folder, it will be overwritten.
 ````
-shyplot -varid 11 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
+./shyplot -varid 11 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
 ````
-shyplot -varid 12 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
+./shyplot -varid 12 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
 
 ![Screenshot from 2024-06-24 11-54-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/62c8c297-ef24-4a6d-84e0-5b4f63bebbb9)
@@ -260,15 +260,15 @@ shyplot -varid 12 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
 
 It can be useful to transform the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
 ````
-shyelab -outformat nc -reg 200 venlag.hydro.shy
+./shyelab -outformat nc -reg 200 venlag.hydro.shy
 ````
 and check that a file named ````out.nc```` is created. Similarly we can create a netcdf for the salinity:
 ````
-shyelab -outformat nc -reg 200 venlag.ts.shy
+./shyelab -outformat nc -reg 200 venlag.ts.shy
 ````
 Finally we show how to postprocess the gauge files. Again ````shyelab```` creates you text file with the solution recorderd at the different stations: 
 ````
-shyelab -split venlag.ext
+./shyelab -split venlag.ext
 ````
 You can then visualize them with your preferred plotter. Here we show some examples realized with python:
 
