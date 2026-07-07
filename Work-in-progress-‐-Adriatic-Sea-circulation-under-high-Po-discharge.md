@@ -32,8 +32,9 @@ Grid partition and MPI are optional. But we will use both, since this test case 
 ````
 for c in gfortran mpif90; do p=$c; [ $c = mpif90 ]&&p=mpich; command -v $c>/dev/null||{ sudo apt update&&sudo apt install -y $p; }; done
 ````
-This last command checks if you have installed the necessary tools,and if not, it installs them.
-And for METIS, the use can implement the following code in a bash file, we first recommend to change 'tst' to the current directory of installation, since this will also be used for the Rules.Make:
+This last command checks if you have installed the necessary tools, and if not, it installs them.
+
+And for METIS, the user can implement the following code in a bash file, we first recommend to change 'tst' to the current directory of installation, since this will also be used for the Rules.Make:
 ````
 #!/bin/bash
 set -e
