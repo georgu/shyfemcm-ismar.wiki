@@ -27,6 +27,7 @@ Verify NetCDF:
 ldconfig -p | grep libnetcdff
 ````
 Then compile SHYFEM normally.
+
 Grid partition and MPI are optional. But we will use both, since this test case have 26410 elements. To check that use have Fortran compiler and MPI, you can simply run this command in the terminal:
 ````
 for c in gfortran mpif90; do p=$c; [ $c = mpif90 ]&&p=mpich; command -v $c>/dev/null||{ sudo apt update&&sudo apt install -y $p; }; done
