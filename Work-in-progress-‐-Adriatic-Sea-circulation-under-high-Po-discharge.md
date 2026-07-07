@@ -124,7 +124,7 @@ SHYFEM does not support structured NetCDF input files directly. Instead, it requ
 These operations can be performed with the ````nc2fem```` tool. To view all available options, run:
 
 ````
-nc2fem -h
+./nc2fem -h
 ````
 
 For this tutorial, the following unit conversions are required: the atmospheric temperature to degrees Celsius, the surface solar radiation from Joules per area $J m^{-2}$ to Watt per area $W m^{-2}$, total cloud cover from percentage to a $0-1$ range, and precipitation from $kg m^{-2} day^{-1}$ to $kg m^{-2} hours^{-1}$. The following bash file you can find an example on how to convert the downloaded CERRA data files into SHYFEM input files:
@@ -180,13 +180,13 @@ Each variable should be downloaded as a separate file. Data may be retrieved eit
 As for the atmospheric forcing, a conversion to the SHYFEM compatible input format ````.fem```` is necessary. This is realized with the ````nc2fem```` tool. In this case, it is sufficient to specify the CMEMS variable name, SHYFEM will automatically recognize it and change its description to the SHYFEM convention:
 
 ````
-nc2fem -unform -vars zos ${cmems_ssh_file}.nc
+./nc2fem -unform -vars zos ${cmems_ssh_file}.nc
 mv out.fem ${cmems_ssh_file}.fem
-nc2fem -unform -vars uo,vo ${cmems_currents_file}.nc
+./nc2fem -unform -vars uo,vo ${cmems_currents_file}.nc
 mv out.fem ${cmems_currents_file}.fem
-nc2fem -unform -vars thetao ${cmems_temperature_file}.nc
+./nc2fem -unform -vars thetao ${cmems_temperature_file}.nc
 mv out.fem ${cmems_temperature_file}.fem
-nc2fem -unform -vars so ${cmems_salinity_file}.nc
+./nc2fem -unform -vars so ${cmems_salinity_file}.nc
 mv out.fem ${cmems_salinity_file}.fem
 ````
 
