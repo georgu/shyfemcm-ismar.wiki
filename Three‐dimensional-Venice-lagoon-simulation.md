@@ -181,7 +181,7 @@ $end
 
 You may want to select a different bottom friction coefficient for the different areas of the computational domain (sandy beach, grass, dense weeds etc ...). In SHYFEM this is realized thanks to a flag called "type" saved in the grd file. For our simple grid we have considered 9 areas. You can visualize such areas with the grid program, adding the T option:
 ````
-grid -Tfc7 GRID/venlag62.grd
+./grid -Tfc7 GRID/venlag62.grd
 ````
 Then you have to associate to each flag present in the grd file a bottom friction coefficient (Strickler number in this tutorial) in the following section:
 ````
