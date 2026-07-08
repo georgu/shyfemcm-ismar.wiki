@@ -74,7 +74,7 @@ ln -s /path/to/shyfem/bin/nc2fem nc2fem
 ````
 
 # Grid
-The grid can be downloaded here: def7_geo.grd
+The grid can be downloaded here: def7_geo.grd (https://github.com/alepaladio/shyfem-tools/blob/master/shyfem/example_files/def7_geo.grd)
 Is an unstructured grid of the whole Adriatic Sea.
 Which can be plotted as:
 ````
