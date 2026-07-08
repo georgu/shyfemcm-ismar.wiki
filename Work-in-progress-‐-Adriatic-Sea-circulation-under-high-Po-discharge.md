@@ -127,7 +127,7 @@ Convert to SHYFEM river format, can be done manually to match the SHYFEM data fo
 ````
     python3 dext3r2shyfem.py dexter-8c09b513-a50b-4a17-9708-db683d012442.csv adriatic_discharge_2020.dat "3"
 ````
-This will give the river disharge file 'adriatic_discharge_2020.dat', the same can be done for the temperature file. Given that we are dealing with freshwater the salinity will be constant at 0.1 [PSU]. Then reference in STR is done to this river files in the Booundary Section.
+This will give the river disharge file 'adriatic_discharge_2020.dat', the same can be done for the temperature file (Python file for conversion can be downloaded here: https://github.com/alepaladio/shyfem-tools/blob/master/shyfem/example_files/dext3r2shyfem.py). Given that we are dealing with freshwater the salinity will be constant at 0.1 [PSU]. Then reference in STR is done to this river files in the Booundary Section.
 
 <img width="800" height="600" alt="river_discharge_Po" src="https://github.com/user-attachments/assets/8a1348ec-f747-4717-a707-3918e8cbfaf9" />
 
