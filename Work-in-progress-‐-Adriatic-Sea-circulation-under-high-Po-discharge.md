@@ -191,7 +191,7 @@ Before proceeding you can check the fem files by plotting them with the ````shyp
 ````
 Then plot the fem file:
 ````
-./shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.fem
+./shyplot -varid 23 ${cerra_heat_file}.fem apn_adriatic_sea.str
 ````
 You obtain a pdf file named ````plot.ps````. As seen in the previous tutorial, the file ````apn_adriatic_sea.str```` allows to fine tuning the plot choosing the colorbar, the contour lines, the plot area and other options. As an example, we provide a nice template for the air temperature which uses the inferno colorbar. The number of contour lines is specified through ````niso````. If ````niso```` is high the labels on the color bar become unreadable. Therefore you can use ````nctick```` to write only some of the values to the color bar.
 
