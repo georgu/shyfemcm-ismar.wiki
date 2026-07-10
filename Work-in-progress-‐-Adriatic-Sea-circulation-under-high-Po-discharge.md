@@ -356,11 +356,20 @@ Note that there is a maximum length that SHYFEM can read in the input files, tha
 
 # Running the model
 
-Once the STR file is complete, run:
+Once the STR file is complete, run without parallel:
 
 ```
 ./shyfem adrpo_nov_2020.str
 ```
+
+Since this is not a tutoral on compilation, you can follow the manual to compile SHYFEM, the do a soft link from bin/shyfem to your current folder (from the installation folder of SHYFEM), and you can run it with ```./```, in any case, you can find the manual here: https://github.com/georgu/shyfemcm-ismar/blob/main/docs/shyfem_manual.pdf.
+
+To run SHYFEM using METIS and MPI use the following command, where 'N' is the number of cores to be use in the simulation:
+
+```
+mpiexec -np N ./shyfem adrpo_nov_2020.str
+```
+If in doubt with the number of cores in your computer, in ubuntu use the command ```nproc``` in the terminal, this is the total number of cores available for your simulation. 
 
 The model produces:
 
