@@ -419,3 +419,8 @@ Convert to NetCDF:
 ```
 
 ---
+
+# Post-processing with python:
+<img width="1258" height="989" alt="output" src="https://github.com/user-attachments/assets/dfa99946-3ded-41ee-bd03-cad6dd18e13f" />
+
+
