@@ -107,7 +107,7 @@ In SHYFEM, both the horizontal viscous and non-linear advective terms are handle
 
 $\Delta t\le\frac{CFL}{\frac{|u|}{\Delta x}+\frac{|v|}{\Delta y}+\frac{2\nu}{\Delta x^2}+\frac{2\nu}{\Delta y^2}}$
 
-with $\Delta t$ the timestep, $\Delta x$,$\Delta y$ the horizontal resolutions, $u$ and $v$ the current velocity components, $\nu$ the horizonatal viscosity. For finite elements, due to the triangular grid, this expression is slightly more complicated. 
+with $\Delta t$ the timestep, $\Delta x$, $\Delta y$ the horizontal resolutions, $u$ and $v$ the current velocity components, $\nu$ the horizonatal viscosity. For finite elements, due to the triangular grid, this expression is slightly more complicated. 
 The Courant number has to be taken less than 1 for stability of the time-stepping procedures:
 
 ````
