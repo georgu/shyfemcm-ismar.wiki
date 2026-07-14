@@ -421,6 +421,9 @@ Convert to NetCDF:
 ---
 
 # Post-processing with python:
+
+The Python post‑processing tools (available in the shyfem-tools repository) are designed to simplify the analysis of your SHYFEM output. Starting from the model's NetCDF files, the toolkit allows you to extract data along a river or a custom transect defined from a shapefile. You can then create standard visualizations, such as 2D vertical cross‑sections of salinity and temperature, with options for customizing depth ranges and time steps. This workflow, from data extraction to plotting, is demonstrated in the shyfem/test_example_adriatic.py script (https://github.com/alepaladio/shyfem-tools), helping to reproduce the plots for the Adriatic case.
+
 <img width="1258" height="989" alt="output" src="https://github.com/user-attachments/assets/dfa99946-3ded-41ee-bd03-cad6dd18e13f" />
 
 
