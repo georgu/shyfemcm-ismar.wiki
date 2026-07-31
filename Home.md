@@ -9,6 +9,6 @@ We assume that you are already able to download and compile the model, although 
 Test cases were curated by:\
 Venice Lagoon, Luca Arpaia (CNR-ISMAR)\
 Adriatic Sea circulation under high Po discharge, Alejandro Paladio Hernandez (CNR-ISMAR)\
-Tidal Surge Simulation of Storm Vaia, Alvise Zanon (IUAV)
+Tidal Surge Simulation of Storm Vaia, Alvise Zanon, (IUAV)
 
 ./C./C./C./C./C./C./C./C./C./C./C./C./C./C
