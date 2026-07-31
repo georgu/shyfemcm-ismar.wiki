@@ -6,7 +6,7 @@ In this test case we reproduce the surge triggered by Storm Vaia, an intense Med
 This simulation differs from the [previous example case](https://github.com/georgu/shyfemcm-ismar/wiki/Work-in-progress-%E2%80%90-Adriatic-Sea-circulation-under-high-Po-discharge) as it is ran over the whole Mediterranean sea.
 Since we are now working at the basin scale, the tidal potential from celestial bodies becomes relevant too, and must be taken into consideration. As we are interested in the barotropic surge signal, we use the two-dimensional, depth-averaged shallow-water model. We are going to use a very coarse, 10024 nodes 17921 element Mediterranean mesh, refined in the Adriatic sea where the surge actually develops.
 
-For your convenience, all the scripts used can be found in the appropriate ````testcases/examples```` folder in the [TOOLS](https://github.com/giunzione/shyfemcm-ismar/tree/main/testcases/examples/storm_surge_med/TOOLS) subfolder in this repository.
+For your convenience, all the scripts used can be found in the appropriate ````testcases/examples```` folder in the [TOOLS](https://github.com/georgu/shyfemcm-ismar/tree/main/testcases/examples/storm_surge_med/TOOLS) subfolder in this repository.
 After the guided set-up, we'll run the simulations and see how to post-process the results.
 
 # Compilation Options
@@ -47,7 +47,7 @@ ln -s /path/to/shyfem/bin/nc2fem nc2fem
 ````
 
 # Grid 
-The test grid can be downloaded [here](https://github.com/giunzione/shyfemcm-ismar/tree/main/testcases/examples/storm_surge_med/GRID) in the ````testcases/examples/storm_surge_med```` folder of the repo.
+The test grid can be downloaded [here](https://github.com/georgu/shyfemcm-ismar/tree/main/testcases/examples/storm_surge_med/GRID) in the ````testcases/examples/storm_surge_med```` folder of the repo.
 It's a coarse grid of the Mediterranean Sea, with special attention on the Adriatic Sea.
 The mesh can be visualized with 
 ````
@@ -272,12 +272,12 @@ with ````X```` the gauge number, with ````speed```` the magnitude of the velocit
 Run the given ````plot_zeta.py```` and open the output ````zeta_all.png```` for a quick visual sanity check of the results.\
 ````plot_zeta.py````'s results are truncated by adding ````--skip n```` to the command, with N an arbitrary number of days to be skipped. Default value is 5. We recommend ````n=15````, in order to skip the inital spin-up phase.
 
-![zeta_all](https://github.com/giunzione/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/zeta_all.png)
+![zeta_all](https://github.com/georgu/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/zeta_all.png)
 
 The animation below shows the concrete impact of the Vaia storm on water level. The gauges are marked in green.
 The effect of the Kelvin waves, the amplification of waves near boundaries, is evident from the anticlockwise spinning of the water level on the upper Adriatic.
 
-![animation_surge](https://github.com/giunzione/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/animation_surge-gif.gif)
+![animation_surge](https://github.com/georgu/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/animation_surge-gif.gif)
 
 # Verification 
 
@@ -301,7 +301,7 @@ amplitude error  :  +0.021 m  (+2% of observed amplitude)
 peak lag         :   +0.00 h   (positive = model late)
                    resolved to within the 1.00 h sampling step
 ````
-![comparison.png](https://github.com/giunzione/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/comparison.png)
+![comparison.png](https://github.com/georgu/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/comparison.png)
 
 We can see that the simulated peak correctly falls on the very same date and time we just identified as the peak of the observed data. The difference between the simulated and observed peak level is also fairly low.
 
