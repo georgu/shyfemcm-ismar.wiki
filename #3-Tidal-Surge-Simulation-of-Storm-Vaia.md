@@ -277,7 +277,7 @@ Run the given ````plot_zeta.py```` and open the output ````zeta_all.png```` for 
 The animation below shows the concrete impact of the Vaia storm on water level. The gauges are marked in green.
 The effect of the Kelvin waves, the amplification of waves near boundaries, is evident from the anticlockwise spinning of the water level on the upper Adriatic.
 
-![animation_surge](https://github.com/giunzione/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/vaia_fixed_21_10-optimized.gif)
+![animation_surge](https://github.com/georgu/shyfemcm-ismar/blob/main/testcases/examples/storm_surge_med/plot_examples/vaia_fixed_21_10-optimized.gif)
 
 # Verification 
 
