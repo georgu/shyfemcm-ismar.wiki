@@ -125,9 +125,9 @@ Next we move to the output frequency. Since the output files may become very lar
 Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
 
 ````
-        itmout = '2014-01-01'   idtout = '1h'
-        itmext = '2014-01-01'   idtext = '5m'
-        itmcon = '2014-01-01'   idtcon = '1h'
+        itmout = '2014-08-01'   idtout = '1h'
+        itmext = '2014-08-01'   idtext = '5m'
+        itmcon = '2014-08-01'   idtcon = '1h'
 ````
 We now move to the model itself, with a series of parameters that activate/deactivate certain terms in the shallow water model. This can be useful in idealized studies, but not here, since we want to run the full model. 
 As such, we set no linearizations in the mass equation ````iclin=1```` and we include non-linear advection in the momentum equation as well ````ilin=1````. 
