@@ -51,7 +51,7 @@ ln -s /path/to/shyfem/bin/shyplot shyplot
 ````
 We can also use the grid command:
 ````
-ln -s /path/to/shyfem/fembin/grid grid
+ln -s /path/to/shyfem/bin/grid grid
 ````
 to visualize the mesh with the associated bathymetry:
 ````
