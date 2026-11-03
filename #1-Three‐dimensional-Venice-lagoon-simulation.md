@@ -45,9 +45,9 @@ Concerning the actual SHYFEM executable, either you have the SHYFEM executable c
 The mandatory executables that we need respectively to run, postprocess and plot the results are the following:
 
 ````
-ln -s /path/to/shyfem/fembin/shyfem shyfem
-ln -s /path/to/shyfem/fembin/shyelab shyelab
-ln -s /path/to/shyfem/fembin/shyplot shyplot
+ln -s /path/to/shyfem/bin/shyfem shyfem
+ln -s /path/to/shyfem/bin/shyelab shyelab
+ln -s /path/to/shyfem/bin/shyplot shyplot
 ````
 We can also use the grid command:
 ````
